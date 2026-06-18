@@ -1,0 +1,43 @@
+import { Switch, Route, Router as WouterRouter } from "wouter";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import Home from "@/pages/Home";
+import Productos from "@/pages/Productos";
+import CategoryPage from "@/pages/CategoryPage";
+import ProductDetail from "@/pages/ProductDetail";
+import Nosotros from "@/pages/Nosotros";
+import Mayoristas from "@/pages/Mayoristas";
+import Contacto from "@/pages/Contacto";
+import NotFound from "@/pages/not-found";
+
+function Router() {
+  return (
+    <div style={{ backgroundColor: "#0a0a0a", minHeight: "100vh" }}>
+      <Navbar />
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/productos" component={Productos} />
+        <Route path="/categoria/:slug/:sub" component={CategoryPage} />
+        <Route path="/categoria/:slug" component={CategoryPage} />
+        <Route path="/producto/:id" component={ProductDetail} />
+        <Route path="/nosotros" component={Nosotros} />
+        <Route path="/mayoristas" component={Mayoristas} />
+        <Route path="/contacto" component={Contacto} />
+        <Route component={NotFound} />
+      </Switch>
+      <Footer />
+      <WhatsAppButton />
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+      <Router />
+    </WouterRouter>
+  );
+}
+
+export default App;

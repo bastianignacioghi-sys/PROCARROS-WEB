@@ -1,0 +1,884 @@
+# 🚀 MEGA PROMPT — SITIO WEB PROCARROS.CL
+## Listo para pegar directamente en Replit Agent
+
+---
+
+## 🎯 BRIEFING GENERAL
+
+Construye un sitio web completo, moderno, profesional y responsivo para **Procarros**, empresa chilena con más de 20 años en el mercado, dedicada al diseño, fabricación y comercialización de carros de carga tipo yegua, ruedas industriales y equipamiento industrial en general.
+
+El sitio es **100% orientado a generar cotizaciones vía WhatsApp**. No tiene carrito de compras ni checkout. El objetivo es que cualquier persona que entre pueda encontrar el producto que necesita en pocos clics y contactar directamente.
+
+---
+
+## 🛠️ STACK TÉCNICO
+
+- **Framework:** React con Vite
+- **Routing:** React Router DOM v6 (SPA con múltiples páginas)
+- **Estilos:** Tailwind CSS
+- **Fuentes:** Google Fonts — `Bebas Neue` (títulos) + `Inter` (cuerpo)
+- **Íconos:** lucide-react
+- **NO usar:** Next.js, TypeScript obligatorio, backend, base de datos, autenticación
+
+---
+
+## 🎨 SISTEMA DE DISEÑO — SEGUIR AL PIE DE LA LETRA
+
+### Paleta de colores
+```
+--bg-primary:    #0a0a0a   /* Negro puro — fondo principal */
+--bg-secondary:  #111111   /* Negro suavizado — cards, nav */
+--bg-card:       #161616   /* Gris muy oscuro — tarjetas de producto */
+--accent:        #e8420a   /* Rojo-naranja — color de marca, CTAs, acentos */
+--accent-hover:  #c73508   /* Rojo-naranja oscuro — hover del botón CTA */
+--text-primary:  #ffffff   /* Blanco — títulos y texto principal */
+--text-muted:    #9ca3af   /* Gris claro — texto secundario, metadatos */
+--border:        #222222   /* Gris oscuro — bordes de cards y separadores */
+```
+
+### Tipografía
+```
+Títulos grandes (H1, hero): Bebas Neue, 700, tracking-wide, uppercase
+Subtítulos de sección (H2): Bebas Neue, tracking-wide
+Títulos de card (H3): Inter, 600 o 700, uppercase
+Cuerpo, specs, descripciones: Inter, 400–500
+Etiquetas / badges: Inter, 600, uppercase, text-xs
+```
+
+### Componentes clave de estilo
+- **Fondo:** siempre `#0a0a0a`, nunca blanco o gris claro
+- **Cards de producto:** fondo `#161616`, borde `1px solid #222222`, border-radius `8px`, hover con borde `#e8420a` y sombra roja sutil
+- **Botón primario (CTA WhatsApp):** fondo `#e8420a`, texto blanco, hover `#c73508`, border-radius `6px`, padding generoso
+- **Botón secundario:** borde `1px solid #e8420a`, texto `#e8420a`, fondo transparente
+- **Badge de categoría:** fondo `rgba(232,66,10,0.15)`, texto `#e8420a`, uppercase, text-xs, rounded
+- **Separadores:** línea `1px solid #222222`
+- **Breadcrumb:** texto `#9ca3af`, separador `/`, ítem activo blanco
+
+---
+
+## 📁 ESTRUCTURA DE ARCHIVOS
+
+```
+src/
+├── main.jsx
+├── App.jsx
+├── index.css          ← importar Google Fonts aquí
+├── data/
+│   └── products.js    ← toda la data de productos y categorías
+├── components/
+│   ├── Navbar.jsx
+│   ├── Footer.jsx
+│   ├── ProductCard.jsx
+│   ├── CategoryCard.jsx
+│   ├── WhatsAppButton.jsx
+│   ├── Breadcrumb.jsx
+│   └── SpecTable.jsx
+└── pages/
+    ├── Home.jsx
+    ├── Productos.jsx          ← listado general de todas las categorías
+    ├── CategoryPage.jsx       ← página dinámica por categoría (usa :slug)
+    ├── SubcategoryPage.jsx    ← página dinámica por subcategoría (usa :slug)
+    ├── ProductDetail.jsx      ← página individual de producto (usa :id)
+    ├── Nosotros.jsx
+    ├── Mayoristas.jsx
+    └── Contacto.jsx
+```
+
+---
+
+## 🗺️ RUTAS DE NAVEGACIÓN
+
+```jsx
+// En App.jsx con React Router v6
+<Routes>
+  <Route path="/"                          element={<Home />} />
+  <Route path="/productos"                  element={<Productos />} />
+  <Route path="/categoria/:slug"           element={<CategoryPage />} />
+  <Route path="/categoria/:slug/:sub"      element={<SubcategoryPage />} />
+  <Route path="/producto/:id"              element={<ProductDetail />} />
+  <Route path="/nosotros"                  element={<Nosotros />} />
+  <Route path="/mayoristas"                element={<Mayoristas />} />
+  <Route path="/contacto"                  element={<Contacto />} />
+</Routes>
+```
+
+---
+
+## 📦 DATA — products.js (ESTRUCTURA EXACTA)
+
+Crea el archivo `src/data/products.js` con toda la data del catálogo. La estructura debe ser:
+
+```js
+export const categories = [
+  {
+    id: "carros",
+    slug: "carros",
+    name: "Carros de Carga",
+    description: "Soluciones de transporte manual para industria y comercio.",
+    icon: "Truck",           // nombre de ícono de lucide-react
+    subcategories: [
+      { id: "carros-yeguas",      slug: "carros-yeguas",      name: "Carros Yegua" },
+      { id: "carros-planos",      slug: "carros-planos",       name: "Carros Planos" },
+      { id: "carros-comunitarios",slug: "carros-comunitarios", name: "Carros Comunitarios" },
+      { id: "carros-gas",         slug: "carros-gas",          name: "Carros para Gas" },
+      { id: "carros-especifico",  slug: "carros-especifico",   name: "Uso Específico" },
+      { id: "otros-carros",       slug: "otros-carros",        name: "Otros Carros" },
+    ]
+  },
+  {
+    id: "ruedas",
+    slug: "ruedas",
+    name: "Ruedas Industriales",
+    description: "Ruedas de alta resistencia nacionales e importadas.",
+    icon: "Circle",
+    subcategories: [
+      { id: "ruedas-nacionales",  slug: "ruedas-nacionales",  name: "Ruedas Nacionales" },
+      { id: "ruedas-importadas",  slug: "ruedas-importadas",  name: "Ruedas Importadas" },
+    ]
+  },
+  {
+    id: "maquinaria-carga",
+    slug: "maquinaria-carga",
+    name: "Maquinaria de Carga",
+    description: "Equipamiento industrial para manejo y transporte de carga pesada.",
+    icon: "Package",
+    subcategories: []
+  },
+  {
+    id: "escaleras",
+    slug: "escaleras",
+    name: "Escaleras",
+    description: "Escaleras industriales de aluminio y acero.",
+    icon: "ArrowUp",
+    subcategories: []
+  },
+  {
+    id: "portabidones",
+    slug: "portabidones",
+    name: "Porta Bidones de Agua",
+    description: "Soportes y carros para bidones de agua de 20 litros.",
+    icon: "Droplets",
+    subcategories: []
+  },
+  {
+    id: "bicicletero",
+    slug: "bicicletero",
+    name: "Bicicleteros",
+    description: "Soportes y estacionamientos para bicicletas.",
+    icon: "Bike",
+    subcategories: []
+  },
+  {
+    id: "estufas",
+    slug: "estufas",
+    name: "Estufas de Patio",
+    description: "Estufas y calefactores para exteriores e industria.",
+    icon: "Flame",
+    subcategories: []
+  },
+  {
+    id: "parrillas",
+    slug: "parrillas",
+    name: "Parrillas",
+    description: "Parrillas y fogones de alta calidad.",
+    icon: "Grill",
+    subcategories: []
+  },
+];
+
+export const products = [
+  // ─── CARROS YEGUA ────────────────────────────────────────────────
+  {
+    id: "cy-150k-liviano",
+    name: "CY 150 K Liviano",
+    categoryId: "carros",
+    subcategoryId: "carros-yeguas",
+    image: "https://procarros.cl/wp-content/uploads/2021/12/1yeg-300x300.jpg",
+    specs: {
+      "Modelo": "CY150K (L) Liviano",
+      "Capacidad de Carga": "130–150 Kg",
+      "Uso": "Carga General",
+      "Dimensiones (cm)": "125 × 40 × 36",
+      "Rueda (diámetro)": "7\" Maciza",
+    },
+    description: "Carro yegua liviano ideal para carga general en bodegas, comercio y pequeña industria.",
+  },
+  {
+    id: "cy-150k-normal",
+    name: "CY 150 K Normal",
+    categoryId: "carros",
+    subcategoryId: "carros-yeguas",
+    image: "https://procarros.cl/wp-content/uploads/2021/12/2yeg-300x300.jpg",
+    specs: {
+      "Modelo": "CY150K Normal",
+      "Capacidad de Carga": "150 Kg",
+      "Uso": "Carga General",
+      "Rueda (diámetro)": "7\" Maciza",
+    },
+    description: "Carro yegua estándar de uso intensivo para comercio e industria.",
+  },
+  {
+    id: "cy-150ka-abatible",
+    name: "CY 150 K-A Abatible",
+    categoryId: "carros",
+    subcategoryId: "carros-yeguas",
+    image: "https://procarros.cl/wp-content/uploads/2021/12/3-4yeg-300x300.jpg",
+    specs: {
+      "Modelo": "CY150K-A",
+      "Capacidad de Carga": "150 Kg",
+      "Uso": "Carga General / Almacenamiento compacto",
+      "Rueda (diámetro)": "7\" Maciza",
+      "Característica": "Asa abatible",
+    },
+    description: "Carro yegua con asa abatible para mayor facilidad de almacenamiento.",
+  },
+  {
+    id: "cy-150kn-neumatico",
+    name: "CY 150 K-N (R. Neumático)",
+    categoryId: "carros",
+    subcategoryId: "carros-yeguas",
+    image: "https://procarros.cl/wp-content/uploads/2021/12/3-4yeg-300x300.jpg",
+    specs: {
+      "Modelo": "CY150K-N",
+      "Capacidad de Carga": "150 Kg",
+      "Uso": "Terrenos irregulares / exterior",
+      "Rueda (diámetro)": "7\" Neumática",
+    },
+    description: "Carro yegua con rueda neumática para superficies irregulares y trabajo en exterior.",
+  },
+  {
+    id: "cy-250k-normal",
+    name: "CY 250 K (normal)",
+    categoryId: "carros",
+    subcategoryId: "carros-yeguas",
+    image: "https://procarros.cl/wp-content/uploads/2021/12/5-6-300x300.jpg",
+    specs: {
+      "Modelo": "CY250K",
+      "Capacidad de Carga": "250 Kg",
+      "Uso": "Industria / Bodega",
+      "Rueda (diámetro)": "8\" Maciza",
+    },
+    description: "Carro yegua de mayor capacidad para industria, bodegas y distribución.",
+  },
+  {
+    id: "cy-250ka-abatible",
+    name: "CY 250 K-A (Abatible)",
+    categoryId: "carros",
+    subcategoryId: "carros-yeguas",
+    image: "https://procarros.cl/wp-content/uploads/2021/12/5-6-300x300.jpg",
+    specs: {
+      "Modelo": "CY250K-A",
+      "Capacidad de Carga": "250 Kg",
+      "Uso": "Industria / Bodega",
+      "Característica": "Asa abatible",
+    },
+    description: "Carro yegua 250 Kg con asa abatible para fácil almacenamiento en espacios reducidos.",
+  },
+  {
+    id: "cy-300k-rodillo",
+    name: "CY 300 K – R (con rodillo)",
+    categoryId: "carros",
+    subcategoryId: "carros-yeguas",
+    image: "https://procarros.cl/wp-content/uploads/2021/12/8-300x300.jpg",
+    specs: {
+      "Modelo": "CY300K-R",
+      "Capacidad de Carga": "300 Kg",
+      "Uso": "Carga pesada / Distribución",
+      "Característica": "Rodillo frontal",
+    },
+    description: "Carro yegua 300 Kg con rodillo frontal para subir escalones y superficies difíciles.",
+  },
+  {
+    id: "cy-400kn-carretilla",
+    name: "CY 400 K – N (R. Carretilla)",
+    categoryId: "carros",
+    subcategoryId: "carros-yeguas",
+    image: "https://procarros.cl/wp-content/uploads/2021/12/9-10aa-300x300.webp",
+    specs: {
+      "Modelo": "CY400K-N",
+      "Capacidad de Carga": "400 Kg",
+      "Uso": "Carga pesada industrial",
+      "Rueda": "Neumática tipo carretilla",
+    },
+    description: "Carro yegua de alta capacidad con ruedas neumáticas tipo carretilla para terrenos exigentes.",
+  },
+  {
+    id: "cy-400k-normal",
+    name: "CY 400 K (normal)",
+    categoryId: "carros",
+    subcategoryId: "carros-yeguas",
+    image: "https://procarros.cl/wp-content/uploads/2021/12/9-10aa-300x300.jpg",
+    specs: {
+      "Modelo": "CY400K",
+      "Capacidad de Carga": "400 Kg",
+      "Uso": "Industria pesada / Minería",
+      "Rueda": "Maciza reforzada",
+    },
+    description: "Carro yegua de máxima capacidad, fabricado en acero de alta resistencia.",
+  },
+  // ─── CARROS PLANOS ───────────────────────────────────────────────
+  {
+    id: "cpl300k",
+    name: "CPL300K",
+    categoryId: "carros",
+    subcategoryId: "carros-planos",
+    image: "https://procarros.cl/wp-content/uploads/2021/12/1-2-3-4-5-300x300.png",
+    specs: {
+      "Modelo": "CPL300K",
+      "Capacidad de Carga": "300 Kg",
+      "Uso": "Carga general / Bodega",
+    },
+    description: "Carro plano de 300 Kg para transporte de mercancías en superficie plana.",
+  },
+  {
+    id: "cpl400k",
+    name: "CPL400K",
+    categoryId: "carros",
+    subcategoryId: "carros-planos",
+    image: "https://procarros.cl/wp-content/uploads/2021/12/1-2-3-4-5-300x300.png",
+    specs: {
+      "Modelo": "CPL400K",
+      "Capacidad de Carga": "400 Kg",
+      "Uso": "Industria / Distribución",
+    },
+    description: "Carro plano reforzado de 400 Kg para uso industrial intensivo.",
+  },
+  // ─── CARROS COMUNITARIOS ─────────────────────────────────────────
+  {
+    id: "carro-comunitario-14a",
+    name: "Carro Comunitario 14A (100 Litros)",
+    categoryId: "carros",
+    subcategoryId: "carros-comunitarios",
+    image: "https://procarros.cl/wp-content/uploads/2021/12/14a-100l-300x300.jpg",
+    specs: {
+      "Modelo": "14A",
+      "Capacidad": "100 Litros",
+      "Uso": "Recolección residuos / Comunidades",
+    },
+    description: "Carro comunitario de 100 litros para recolección de residuos en condominios y comunidades.",
+  },
+  // ─── RUEDAS NACIONALES ───────────────────────────────────────────
+  {
+    id: "rfn08-fija-nacional",
+    name: "RFN08 – Rueda Fija Nacional",
+    categoryId: "ruedas",
+    subcategoryId: "ruedas-nacionales",
+    image: "https://procarros.cl/wp-content/uploads/2021/12/8fija-300x300.jpg",
+    specs: {
+      "Código": "RFN08",
+      "Tipo": "Fija",
+      "Diámetro": "8\"",
+      "Origen": "Nacional",
+      "Material": "Goma maciza / núcleo metálico",
+    },
+    description: "Rueda fija nacional de 8\" con núcleo metálico reforzado y banda de rodadura de goma.",
+  },
+  {
+    id: "rgn08-giratoria-nacional",
+    name: "RGN08 – Rueda Giratoria Nacional",
+    categoryId: "ruedas",
+    subcategoryId: "ruedas-nacionales",
+    image: "https://procarros.cl/wp-content/uploads/2021/12/8giratoria-300x300.jpg",
+    specs: {
+      "Código": "RGN08",
+      "Tipo": "Giratoria 360°",
+      "Diámetro": "8\"",
+      "Origen": "Nacional",
+    },
+    description: "Rueda giratoria nacional de 8\" con rotación 360° para mayor maniobrabilidad en carros.",
+  },
+  {
+    id: "rueda-horquilla-giratoria-masisa",
+    name: "Rueda Horquilla Giratoria Masisa",
+    categoryId: "ruedas",
+    subcategoryId: "ruedas-nacionales",
+    image: "https://procarros.cl/wp-content/uploads/2024/07/rueda_horquilla_giratoria_masisa-300x300.webp",
+    specs: {
+      "Tipo": "Horquilla giratoria",
+      "Uso": "Industria de la madera / Masisa",
+      "Origen": "Nacional",
+    },
+    description: "Rueda con horquilla giratoria especialmente diseñada para la industria maderera.",
+  },
+  {
+    id: "rueda-8-giratoria",
+    name: "Rueda 8 Pulgadas Giratoria",
+    categoryId: "ruedas",
+    subcategoryId: "ruedas-nacionales",
+    image: "https://procarros.cl/wp-content/uploads/2024/07/rueda-8-giratoria-300x300.webp",
+    specs: {
+      "Tipo": "Giratoria",
+      "Diámetro": "8\"",
+    },
+    description: "Rueda giratoria de 8 pulgadas de fabricación nacional para carros industriales.",
+  },
+  {
+    id: "rgdv-fija-3",
+    name: "Rueda Fija 3 Pulgadas",
+    categoryId: "ruedas",
+    subcategoryId: "ruedas-nacionales",
+    image: "https://procarros.cl/wp-content/uploads/2024/07/RGDV-300x300.webp",
+    specs: {
+      "Tipo": "Fija",
+      "Diámetro": "3\"",
+    },
+    description: "Rueda fija de 3 pulgadas para carros livianos y equipamiento menor.",
+  },
+  {
+    id: "rgf5-fija-giratoria-5",
+    name: "Rueda Fija y Giratoria 5 Pulgadas",
+    categoryId: "ruedas",
+    subcategoryId: "ruedas-nacionales",
+    image: "https://procarros.cl/wp-content/uploads/2024/07/RGF_5-300x300.webp",
+    specs: {
+      "Tipo": "Fija / Giratoria",
+      "Diámetro": "5\"",
+    },
+    description: "Disponible en versión fija y giratoria, de 5 pulgadas, para carros de uso medio.",
+  },
+  // ─── RUEDAS IMPORTADAS ───────────────────────────────────────────
+  {
+    id: "neu-300",
+    name: "Neu 300",
+    categoryId: "ruedas",
+    subcategoryId: "ruedas-importadas",
+    image: "https://procarros.cl/wp-content/uploads/2022/07/Neu300-3-300x300.jpeg",
+    specs: {
+      "Código": "NEU-300",
+      "Tipo": "Neumática",
+      "Origen": "Importada",
+    },
+    description: "Rueda neumática importada para carros en terrenos irregulares y aplicaciones exigentes.",
+  },
+  {
+    id: "rfj01-200mm",
+    name: "RFJ01 – Rueda 200mm",
+    categoryId: "ruedas",
+    subcategoryId: "ruedas-importadas",
+    image: "https://procarros.cl/wp-content/uploads/2021/12/RFJ01-Rueda-200mm-300x300.jpg",
+    specs: {
+      "Código": "RFJ01",
+      "Diámetro": "200 mm",
+      "Origen": "Importada",
+    },
+    description: "Rueda importada de 200 mm con horquilla fija de alta resistencia.",
+  },
+  {
+    id: "rgi04-goma-gris",
+    name: "RGI04 – Rueda Importada Goma Gris",
+    categoryId: "ruedas",
+    subcategoryId: "ruedas-importadas",
+    image: "https://procarros.cl/wp-content/uploads/2021/12/RGI04-Rueda-importada-Goma-gris-300x300.jpg",
+    specs: {
+      "Código": "RGI04",
+      "Material banda": "Goma gris",
+      "Origen": "Importada",
+    },
+    description: "Rueda importada con banda de goma gris, ideal para superficies sensibles como pisos pulidos.",
+  },
+  {
+    id: "rgi05-100mm-goma-metal",
+    name: "RGI05 – Rueda 100mm Goma Metal",
+    categoryId: "ruedas",
+    subcategoryId: "ruedas-importadas",
+    image: "https://procarros.cl/wp-content/uploads/2021/12/RGI05-Rueda-100mm-goma-metal-300x300.jpg",
+    specs: {
+      "Código": "RGI05",
+      "Diámetro": "100 mm",
+      "Material": "Goma + núcleo metálico",
+      "Origen": "Importada",
+    },
+    description: "Rueda importada 100mm con combinación goma-metal para cargas medianas.",
+  },
+  {
+    id: "rueda-14-goma-maciza",
+    name: "Rueda 14\" Goma Maciza",
+    categoryId: "ruedas",
+    subcategoryId: "ruedas-importadas",
+    image: "https://procarros.cl/wp-content/uploads/2021/12/rueda14-300x300.jpeg",
+    specs: {
+      "Diámetro": "14\"",
+      "Material": "Goma maciza",
+      "Origen": "Importada",
+    },
+    description: "Rueda de gran tamaño 14\" en goma maciza para carros de alta capacidad.",
+  },
+  {
+    id: "rueda-16",
+    name: "Rueda 16 Pulgadas",
+    categoryId: "ruedas",
+    subcategoryId: "ruedas-importadas",
+    image: "https://procarros.cl/wp-content/uploads/2024/07/RUEDA-16-300x300.webp",
+    specs: {
+      "Diámetro": "16\"",
+      "Origen": "Importada",
+    },
+    description: "Rueda de 16 pulgadas para equipamiento industrial de gran tonelaje.",
+  },
+  {
+    id: "rueda-16-neumatica",
+    name: "Rueda 16\" Neumática 350",
+    categoryId: "ruedas",
+    subcategoryId: "ruedas-importadas",
+    image: "https://procarros.cl/wp-content/uploads/2021/12/rueda14-300x300.jpeg",
+    specs: {
+      "Diámetro": "16\"",
+      "Tipo": "Neumática 350",
+      "Origen": "Importada",
+    },
+    description: "Rueda neumática 16\" modelo 350, para carros y maquinaria en terrenos exteriores.",
+  },
+  // ─── ESCALERAS ───────────────────────────────────────────────────
+  {
+    id: "piso-escala-titan",
+    name: "Piso Escala Titan (Rojo o Azul)",
+    categoryId: "escaleras",
+    subcategoryId: null,
+    image: "https://procarros.cl/wp-content/uploads/2021/12/escalera-6-peldanos-300x300.jpg",
+    specs: {
+      "Modelo": "Titan",
+      "Colores": "Rojo / Azul",
+      "Uso": "Industrial / Doméstico",
+    },
+    description: "Escalera tipo Titan de alta resistencia, disponible en color rojo o azul.",
+  },
+  // ─── MAQUINARIA DE CARGA ─────────────────────────────────────────
+  {
+    id: "carro-porta-placa-4-ruedas",
+    name: "Carro Porta Placa 4 Ruedas",
+    categoryId: "maquinaria-carga",
+    subcategoryId: null,
+    image: "https://procarros.cl/wp-content/uploads/2021/12/portaplaca4ruedas-300x300.jpg",
+    specs: {
+      "Ruedas": "4",
+      "Uso": "Transporte de placas / Vidrio / Materiales planos",
+    },
+    description: "Carro especializado para transporte de placas, vidrios y materiales de gran formato.",
+  },
+  // ─── ESTUFAS ─────────────────────────────────────────────────────
+  {
+    id: "estufa-patio-baja",
+    name: "Estufa de Patio Baja",
+    categoryId: "estufas",
+    subcategoryId: null,
+    image: "https://procarros.cl/wp-content/uploads/2022/07/estufa-baja-300x300.jpg",
+    specs: {
+      "Tipo": "Estufa de patio",
+      "Altura": "Baja",
+      "Combustible": "Gas",
+    },
+    description: "Estufa de patio de perfil bajo para espacios exteriores residenciales y gastronómicos.",
+  },
+  // ─── PARRILLAS ───────────────────────────────────────────────────
+  {
+    id: "parrilla-fogon-zeus",
+    name: "Parrilla Fogón Circular Zeus",
+    categoryId: "parrillas",
+    subcategoryId: null,
+    image: "https://procarros.cl/wp-content/uploads/2022/07/parrilla-300x300.jpg",
+    specs: {
+      "Modelo": "Zeus",
+      "Forma": "Circular",
+      "Tipo": "Fogón",
+    },
+    description: "Parrilla fogón circular modelo Zeus, fabricada en acero resistente al calor.",
+  },
+];
+```
+
+---
+
+## 📄 PÁGINAS — DETALLE COMPLETO
+
+### 1. `Home.jsx` — Página Principal
+
+**Estructura de secciones en orden:**
+
+#### SECCIÓN 1 — Hero (pantalla completa)
+- Fondo: negro `#0a0a0a` con textura sutil o patrón de puntos muy oscuros (dots pattern con `radial-gradient`)
+- Columna izquierda (60% ancho):
+  - Badge superior: `HECHO EN CHILE · +20 AÑOS EN EL MERCADO`  (letras pequeñas, `#e8420a`, uppercase)
+  - H1 en Bebas Neue, muy grande (80–96px en desktop), texto blanco: `"ALIVIANANDO LA CARGA"`
+  - Subtítulo en Inter: "Diseño, fabricación y tecnología para el comercio y la industria. Cotiza directamente con nosotros."
+  - Dos botones uno al lado del otro:
+    - Primario: `Ver Catálogo` → link a `/productos`
+    - Secundario WhatsApp: `Cotizar por WhatsApp` → link a `https://wa.me/56926388832?text=Hola%2C%20me%20interesa%20cotizar%20un%20producto`
+- Columna derecha (40% ancho): imagen o collage de productos destacados (usar URLs de imágenes reales del catálogo)
+- Stat bar debajo del hero: 3 stats horizontales con separador `|`:
+  - `+20 Años en el mercado` · `Despacho a todo Chile` · `Fabricación a medida`
+
+#### SECCIÓN 2 — Categorías Principales ("Nuestros Productos")
+- Título H2: `NUESTROS PRODUCTOS`
+- Subtítulo: "Encuentra el equipamiento que necesitas"
+- Grid de 4 columnas en desktop, 2 en tablet, 1 en mobile
+- Cada `CategoryCard` muestra:
+  - Ícono de lucide-react en `#e8420a`
+  - Nombre de categoría en Bebas Neue blanco
+  - Descripción corta en Inter gris
+  - Flecha → en hover
+  - Click → navega a `/categoria/:slug`
+- Mostrar TODAS las categorías principales (no subcategorías aquí)
+
+#### SECCIÓN 3 — Productos Destacados ("Productos Más Consultados")
+- Título H2: `PRODUCTOS MÁS CONSULTADOS`
+- Grid de 4 columnas (desktop), 2 (tablet), 1 (mobile)
+- Mostrar 8 productos: los primeros de cada subcategoría principal
+- Usar el componente `ProductCard`
+- Botón al final: `Ver Catálogo Completo` → `/productos`
+
+#### SECCIÓN 4 — Por qué Procarros (4 pilares)
+- Layout de 4 columnas con ícono + título + texto
+- Ícono pequeño en `#e8420a`
+- Contenido:
+  1. **Reconocidos** — "Más de 20 años en el mercado nacional, evolucionando continuamente en procesos y materiales."
+  2. **Precios convenientes** — "Fabricación local de alta calidad y productos importados seleccionados."
+  3. **Portafolio** — "Si no existe lo fabricamos, si no está en Chile podemos importarlo."
+  4. **Compromiso** — "Cumplimos con los plazos de fabricación y ofrecemos soporte de primer nivel."
+
+#### SECCIÓN 5 — CTA Banner (Franja roja)
+- Fondo `#e8420a`
+- Texto grande en Bebas Neue blanco: `COTIZA CON NOSOTROS`
+- Subtexto: "Despachamos a todo Chile · Fabricación a medida · Atención personalizada"
+- Botón blanco con texto negro: `Escribir por WhatsApp` → wa.me link
+
+#### SECCIÓN 6 — Nuestros Clientes (logos)
+- Título: `EMPRESAS QUE CONFÍAN EN NOSOTROS`
+- Fila horizontal de logos (placeholder gris si no hay imagen real)
+- Texto bajo: "Llevan años eligiendo la calidad Procarros"
+
+---
+
+### 2. `Productos.jsx` — Catálogo General
+
+- Breadcrumb: `Inicio / Productos`
+- Título H1: `CATÁLOGO DE PRODUCTOS`
+- Subtítulo: "Selecciona una categoría para explorar el catálogo"
+- Grid grande de categorías (3 col desktop, 2 tablet, 1 mobile)
+- Cada card de categoría más grande que en Home: muestra ícono, nombre, descripción, cantidad de productos y subcategorías si las tiene
+- Si la categoría tiene subcategorías, mostrarlas como chips/tags clickables dentro de la card
+
+---
+
+### 3. `CategoryPage.jsx` — Página de Categoría (dinámica)
+
+- Recibe `params.slug` → busca categoría en `products.js`
+- Breadcrumb: `Inicio / Productos / [Nombre Categoría]`
+- Header de página: Título H1 con nombre categoría + descripción
+- Si la categoría tiene **subcategorías**:
+  - Mostrar tabs/filtros horizontales: "Todos" + nombre de cada subcategoría
+  - Al seleccionar tab, filtrar productos mostrados
+- Grid de productos: 4 col desktop / 2 tablet / 1 mobile
+- Cada producto usa `ProductCard`
+- Si no hay productos → mensaje: "Próximamente más productos. Cotiza directamente con nosotros."
+- Banner CTA al final: WhatsApp
+
+---
+
+### 4. `ProductDetail.jsx` — Ficha de Producto
+
+- Recibe `params.id` → busca producto en `products.js`
+- Breadcrumb completo: `Inicio / Productos / [Categoría] / [Nombre Producto]`
+- Layout de 2 columnas:
+  - **Izquierda:** imagen grande del producto (usa URL real), fondo `#161616`, border-radius 8px
+  - **Derecha:**
+    - Badge de categoría: `[Subcategoría]`
+    - H1: nombre del producto en Bebas Neue
+    - Descripción en Inter
+    - Tabla de especificaciones técnicas (componente `SpecTable`):
+      - Filas alternas con fondo `#161616` / `#111111`
+      - Etiqueta izquierda gris, valor derecha blanco
+    - Botón grande WhatsApp: `Solicitar Cotización por WhatsApp`
+      - Link preformateado: `https://wa.me/56926388832?text=Hola%2C%20me%20interesa%20cotizar%20el%20producto%20[NOMBRE]`
+      - Ícono de WhatsApp (verde) + texto
+    - Texto pequeño gris: "Despacho a todo Chile · Consulta disponibilidad"
+- Sección inferior: Productos Relacionados (misma subcategoría, máx 4)
+
+---
+
+### 5. `Nosotros.jsx`
+
+- Hero de sección: fondo oscuro, título `QUIÉNES SOMOS`, texto sobre la empresa
+- Historia:
+  - "Comenzamos siendo **INADER** (Industria Nacional de Ruedas) hasta 1990, donde nos dedicábamos exclusivamente a la fabricación de ruedas de alta resistencia."
+  - "Desde entonces evolucionamos hacia una empresa completa de equipamiento industrial y comercial."
+- 4 valores: Calidad / Experiencia / Fabricación Propia / Compromiso
+- Datos de contacto y ubicación (Baquedano 561, San Bernardo)
+
+---
+
+### 6. `Mayoristas.jsx`
+
+- Título: `CANAL MAYORISTA`
+- Texto: "Si eres distribuidor o empresa con alto volumen de compra, contáctanos para acceder a precios especiales."
+- Formulario simple: Nombre / Empresa / Teléfono / Mensaje → genera link de WhatsApp con la info al presionar "Enviar"
+- No usar backend: el formulario construye y abre el link wa.me dinámicamente
+
+---
+
+### 7. `Contacto.jsx`
+
+- Título: `CONTACTO`
+- 2 columnas:
+  - Izquierda: datos de contacto con íconos de lucide-react
+    - 📞 +569 26388832
+    - 📞 +569 63682810
+    - 📧 ventas@procarros.cl
+    - 📧 ventasinacar@gmail.com
+    - 📍 Baquedano 561, San Bernardo, Chile
+  - Derecha: formulario simple → abre WhatsApp con el mensaje (misma lógica que Mayoristas)
+- Botón flotante de WhatsApp (esquina inferior derecha, verde)
+
+---
+
+## 🔧 COMPONENTES — ESPECIFICACIONES
+
+### `Navbar.jsx`
+- Sticky top, fondo `#111111`, borde inferior `1px solid #222222`
+- Logo izquierdo: texto "PROCARROS" en Bebas Neue `#e8420a` (si no hay imagen de logo)
+- Links centrados/derecha: Inicio / Productos (con megamenú dropdown) / Nosotros / Mayoristas / Contacto
+- Megamenú de Productos: al hover, despliega grid con todas las categorías
+- Botón derecho: `Cotizar` en `#e8420a`
+- Mobile: hamburger menu, drawer lateral oscuro
+- Link activo: texto `#e8420a` con underline `#e8420a`
+
+### `ProductCard.jsx`
+Props: `{ product }`
+- Fondo: `#161616`
+- Borde: `1px solid #222222`
+- Hover: `border-color: #e8420a`, sombra `0 0 20px rgba(232,66,10,0.15)`
+- Imagen: cuadrada, `object-fit: contain`, fondo `#0a0a0a`, padding 12px
+- Badge de subcategoría (arriba de la imagen o abajo)
+- Nombre del producto en Inter 600, blanco, 2 líneas max con ellipsis
+- Specs preview: máx 2 specs clave en pequeño (ej. Capacidad y Rueda)
+- Botón: `Ver Detalles` → link a `/producto/:id`
+- Click en toda la card también navega al detalle
+
+### `CategoryCard.jsx`
+Props: `{ category }`
+- Similar a ProductCard pero más grande
+- Ícono grande de lucide-react en `#e8420a`
+- Nombre categoría en Bebas Neue
+- Descripción en Inter gris
+- Flecha `→` en `#e8420a` que aparece en hover
+- Click → `/categoria/:slug`
+
+### `WhatsAppButton.jsx`
+- Botón flotante fijo en `bottom: 24px, right: 24px`
+- Fondo `#25D366` (verde WhatsApp)
+- Ícono de WhatsApp (SVG) blanco
+- Texto: "Cotizar" (visible en desktop, sólo ícono en mobile)
+- Link: `https://wa.me/56926388832`
+- z-index alto, sombra verde
+
+### `Footer.jsx`
+- Fondo `#111111`, borde superior `1px solid #222222`
+- 4 columnas: Logo + descripción / Productos / Otros / Contacto
+- Logo/nombre en `#e8420a`
+- Links en gris, hover blanco
+- Copyright: `© 2024 Procarros — Todos los derechos reservados`
+
+### `Breadcrumb.jsx`
+Props: `{ items: [{label, href}] }`
+- Items separados por `/` en gris
+- Último ítem en blanco, sin link
+- Texto pequeño, Inter
+
+### `SpecTable.jsx`
+Props: `{ specs: Object }`
+- Tabla de dos columnas: Especificación | Valor
+- Filas alternas `#161616` / `#111111`
+- Bordes `#222222`
+- Label izquierdo: Inter 500, `#9ca3af`
+- Valor derecho: Inter 600, blanco
+
+---
+
+## ⚙️ CONFIGURACIÓN TAILWIND
+
+En `tailwind.config.js`, extender los colores:
+```js
+colors: {
+  'bg-primary': '#0a0a0a',
+  'bg-secondary': '#111111',
+  'bg-card': '#161616',
+  'accent': '#e8420a',
+  'accent-hover': '#c73508',
+  'border-dark': '#222222',
+  'muted': '#9ca3af',
+}
+```
+
+---
+
+## 🌐 GOOGLE FONTS — index.css
+
+```css
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: #0a0a0a;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3.display {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.05em;
+}
+```
+
+---
+
+## 📱 RESPONSIVIDAD
+
+- Mobile-first approach con Tailwind
+- Navbar: hamburger en `< lg`, drawer oscuro con overlay
+- Hero: stack vertical en mobile (imagen arriba, texto abajo)
+- Grids: 1 col mobile → 2 col tablet → 3–4 col desktop
+- ProductCard: imagen más pequeña en mobile
+- WhatsApp button: sólo ícono en mobile
+
+---
+
+## 🔗 LINKS DE WHATSAPP — FORMATO
+
+Número: `56926388832`
+
+Link genérico: `https://wa.me/56926388832?text=Hola%2C%20me%20interesa%20cotizar%20un%20producto`
+
+Link con producto: 
+```js
+const waLink = (productName) =>
+  `https://wa.me/56926388832?text=Hola%2C%20me%20interesa%20cotizar%20el%20siguiente%20producto%3A%20${encodeURIComponent(productName)}`;
+```
+
+---
+
+## ✅ CHECKLIST FINAL ANTES DE ENTREGAR
+
+- [ ] Todas las rutas funcionan sin errores 404
+- [ ] Navbar muestra megamenú con categorías reales
+- [ ] CategoryPage filtra correctamente por subcategoría con tabs
+- [ ] ProductDetail muestra specs en tabla y botón WhatsApp con nombre del producto
+- [ ] WhatsApp flotante visible en todas las páginas
+- [ ] Paleta de colores correcta en TODOS los componentes (sin blancos de fondo, sin grises claros)
+- [ ] Fuentes Bebas Neue en todos los títulos
+- [ ] Cards con hover rojo-naranja
+- [ ] Responsivo en mobile, tablet y desktop
+- [ ] Breadcrumb funcional en CategoryPage y ProductDetail
+- [ ] Sección "Productos relacionados" en ProductDetail
+
+---
+
+## 📌 NOTAS FINALES PARA REPLIT AGENT
+
+1. No instalar WooCommerce ni nada de e-commerce. Es un sitio catálogo puro.
+2. No usar `<form>` con submit clásico. Los formularios generan un link de WhatsApp dinámico.
+3. No usar localStorage. Todo estado es temporal.
+4. Todas las imágenes de productos se cargan desde las URLs reales de procarros.cl (las que están en products.js).
+5. Si una imagen no carga, mostrar un placeholder con fondo `#161616` e ícono de `Package` de lucide-react centrado.
+6. El sitio no tiene precios visibles. Solo cotización vía WhatsApp.
+7. Mantener consistencia absoluta: fondo negro en TODAS las páginas, nunca fondos blancos o grises claros.
