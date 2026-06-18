@@ -14,11 +14,11 @@ export default function Contacto() {
     window.open(`https://wa.me/56926388832?text=${text}`, "_blank");
   };
 
-  const inputStyle = {
-    backgroundColor: "#161616",
-    border: "1px solid #222222",
+  const inputStyle: React.CSSProperties = {
+    backgroundColor: "#f7f7f7",
+    border: "1px solid #e5e5e5",
     borderRadius: "6px",
-    color: "#ffffff",
+    color: "#111111",
     padding: "10px 14px",
     width: "100%",
     outline: "none",
@@ -26,43 +26,29 @@ export default function Contacto() {
   };
 
   const CONTACT_INFO = [
-    {
-      icon: Phone,
-      label: "Telefono",
-      lines: ["+569 26388832", "+569 63682810"],
-    },
-    {
-      icon: Mail,
-      label: "Correo electronico",
-      lines: ["ventas@procarros.cl", "ventasinacar@gmail.com"],
-    },
-    {
-      icon: MapPin,
-      label: "Direccion",
-      lines: ["Baquedano 561", "San Bernardo, Santiago, Chile"],
-    },
-    {
-      icon: Clock,
-      label: "Horario de atencion",
-      lines: ["Lunes a Viernes: 9:00 - 18:00", "Sabado: 9:00 - 13:00"],
-    },
+    { icon: Phone, label: "Telefono", lines: ["+569 26388832", "+569 63682810"] },
+    { icon: Mail, label: "Correo electronico", lines: ["ventas@procarros.cl", "ventasinacar@gmail.com"] },
+    { icon: MapPin, label: "Direccion", lines: ["Baquedano 561", "San Bernardo, Santiago, Chile"] },
+    { icon: Clock, label: "Horario de atencion", lines: ["Lunes a Viernes: 9:00 - 18:00", "Sabado: 9:00 - 13:00"] },
   ];
 
   return (
-    <div style={{ backgroundColor: "#0a0a0a", minHeight: "100vh" }}>
+    <div style={{ backgroundColor: "#ffffff", minHeight: "100vh" }}>
       {/* Hero */}
-      <section
-        className="py-16 px-4 sm:px-6"
-        style={{ backgroundColor: "#111111", borderBottom: "1px solid #222222" }}
-      >
+      <section className="py-16 px-4 sm:px-6" style={{ backgroundColor: "#f7f7f7", borderBottom: "1px solid #e5e5e5" }}>
         <div className="max-w-4xl mx-auto text-center">
           <h1
-            className="text-white mb-4"
-            style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "clamp(2.5rem, 7vw, 4rem)", letterSpacing: "0.05em" }}
+            className="mb-4"
+            style={{
+              fontFamily: "'Bebas Neue', sans-serif",
+              fontSize: "clamp(2.5rem, 7vw, 4rem)",
+              letterSpacing: "0.05em",
+              color: "#111111",
+            }}
           >
             CONTACTO
           </h1>
-          <p className="text-lg" style={{ color: "#9ca3af" }}>
+          <p className="text-lg" style={{ color: "#6b7280" }}>
             Estamos disponibles para atenderte. Escribenos y te respondemos a la brevedad.
           </p>
         </div>
@@ -74,8 +60,7 @@ export default function Contacto() {
             {/* Contact info */}
             <div className="flex flex-col gap-6">
               <h2
-                className="text-white"
-                style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "2rem", letterSpacing: "0.05em" }}
+                style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "2rem", letterSpacing: "0.05em", color: "#111111" }}
               >
                 DATOS DE CONTACTO
               </h2>
@@ -83,8 +68,8 @@ export default function Contacto() {
               {CONTACT_INFO.map(({ icon: Icon, label, lines }) => (
                 <div key={label} className="flex items-start gap-4">
                   <div
-                    className="flex items-center justify-center rounded-lg flex-shrink-0"
-                    style={{ backgroundColor: "rgba(232,66,10,0.12)", width: 40, height: 40 }}
+                    className="flex items-center justify-center rounded-xl flex-shrink-0"
+                    style={{ backgroundColor: "rgba(232,66,10,0.08)", width: 40, height: 40 }}
                   >
                     <Icon size={18} style={{ color: "#e8420a" }} />
                   </div>
@@ -93,7 +78,7 @@ export default function Contacto() {
                       {label}
                     </p>
                     {lines.map(line => (
-                      <p key={line} className="text-white text-sm">{line}</p>
+                      <p key={line} className="text-sm" style={{ color: "#111111" }}>{line}</p>
                     ))}
                   </div>
                 </div>
@@ -117,19 +102,17 @@ export default function Contacto() {
             {/* Form */}
             <div
               className="rounded-xl p-8"
-              style={{ backgroundColor: "#111111", border: "1px solid #222222" }}
+              style={{ backgroundColor: "#f7f7f7", border: "1px solid #e5e5e5" }}
             >
               <h2
-                className="text-white mb-6"
-                style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "2rem", letterSpacing: "0.05em" }}
+                className="mb-6"
+                style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "2rem", letterSpacing: "0.05em", color: "#111111" }}
               >
                 ENVIANOS UN MENSAJE
               </h2>
               <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                 <div>
-                  <label className="block text-sm font-medium mb-2" style={{ color: "#9ca3af" }}>
-                    Nombre
-                  </label>
+                  <label className="block text-sm font-medium mb-2" style={{ color: "#6b7280" }}>Nombre</label>
                   <input
                     name="nombre"
                     value={form.nombre}
@@ -141,9 +124,7 @@ export default function Contacto() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-2" style={{ color: "#9ca3af" }}>
-                    Telefono
-                  </label>
+                  <label className="block text-sm font-medium mb-2" style={{ color: "#6b7280" }}>Telefono</label>
                   <input
                     name="telefono"
                     value={form.telefono}
@@ -154,9 +135,7 @@ export default function Contacto() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-2" style={{ color: "#9ca3af" }}>
-                    Mensaje
-                  </label>
+                  <label className="block text-sm font-medium mb-2" style={{ color: "#6b7280" }}>Mensaje</label>
                   <textarea
                     name="mensaje"
                     value={form.mensaje}

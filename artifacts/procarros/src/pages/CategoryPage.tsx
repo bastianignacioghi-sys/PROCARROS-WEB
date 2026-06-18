@@ -23,9 +23,9 @@ export default function CategoryPage() {
 
   if (!category) {
     return (
-      <div style={{ backgroundColor: "#0a0a0a", minHeight: "100vh" }} className="flex items-center justify-center">
+      <div style={{ backgroundColor: "#ffffff", minHeight: "100vh" }} className="flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-white text-2xl font-bebas mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+          <h1 className="text-2xl font-bebas mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif", color: "#111111" }}>
             Categoria no encontrada
           </h1>
         </div>
@@ -40,7 +40,7 @@ export default function CategoryPage() {
   const WA_LINK = "https://wa.me/56926388832?text=Hola%2C%20me%20interesa%20cotizar%20un%20producto";
 
   return (
-    <div style={{ backgroundColor: "#0a0a0a", minHeight: "100vh" }}>
+    <div style={{ backgroundColor: "#ffffff", minHeight: "100vh" }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         <Breadcrumb
           items={[
@@ -52,12 +52,17 @@ export default function CategoryPage() {
 
         <div className="mb-8">
           <h1
-            className="text-white mb-2"
-            style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "clamp(2rem, 6vw, 3.5rem)", letterSpacing: "0.05em" }}
+            className="mb-2"
+            style={{
+              fontFamily: "'Bebas Neue', sans-serif",
+              fontSize: "clamp(2rem, 6vw, 3.5rem)",
+              letterSpacing: "0.05em",
+              color: "#111111",
+            }}
           >
             {category.name}
           </h1>
-          <p style={{ color: "#9ca3af" }}>{category.description}</p>
+          <p style={{ color: "#6b7280" }}>{category.description}</p>
         </div>
 
         {category.subcategories.length > 0 && (
@@ -66,10 +71,10 @@ export default function CategoryPage() {
               onClick={() => setActiveSubId(null)}
               className="px-4 py-2 text-sm font-semibold rounded transition-all"
               style={{
-                backgroundColor: activeSubId === null ? "#e8420a" : "#161616",
-                color: activeSubId === null ? "#ffffff" : "#9ca3af",
+                backgroundColor: activeSubId === null ? "#e8420a" : "#f0f0f0",
+                color: activeSubId === null ? "#ffffff" : "#444444",
                 border: "1px solid",
-                borderColor: activeSubId === null ? "#e8420a" : "#222222",
+                borderColor: activeSubId === null ? "#e8420a" : "#e5e5e5",
               }}
               data-testid="filter-todos"
             >
@@ -81,10 +86,10 @@ export default function CategoryPage() {
                 onClick={() => setActiveSubId(activeSubId === sub.id ? null : sub.id)}
                 className="px-4 py-2 text-sm font-semibold rounded transition-all"
                 style={{
-                  backgroundColor: activeSubId === sub.id ? "#e8420a" : "#161616",
-                  color: activeSubId === sub.id ? "#ffffff" : "#9ca3af",
+                  backgroundColor: activeSubId === sub.id ? "#e8420a" : "#f0f0f0",
+                  color: activeSubId === sub.id ? "#ffffff" : "#444444",
                   border: "1px solid",
-                  borderColor: activeSubId === sub.id ? "#e8420a" : "#222222",
+                  borderColor: activeSubId === sub.id ? "#e8420a" : "#e5e5e5",
                 }}
                 data-testid={`filter-sub-${sub.id}`}
               >
@@ -103,12 +108,12 @@ export default function CategoryPage() {
         ) : (
           <div
             className="text-center py-20 rounded-xl"
-            style={{ backgroundColor: "#111111", border: "1px solid #222222" }}
+            style={{ backgroundColor: "#f7f7f7", border: "1px solid #e5e5e5" }}
           >
-            <p className="text-xl mb-4 font-bebas text-white" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            <p className="text-xl mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif", color: "#111111" }}>
               Proximamente mas productos
             </p>
-            <p className="mb-6" style={{ color: "#9ca3af" }}>
+            <p className="mb-6" style={{ color: "#6b7280" }}>
               Cotiza directamente con nosotros para conocer disponibilidad.
             </p>
             <a
@@ -141,7 +146,7 @@ export default function CategoryPage() {
             target="_blank"
             rel="noopener noreferrer"
             className="bg-white font-bold px-8 py-3 rounded-lg inline-flex items-center gap-2 transition-opacity hover:opacity-90"
-            style={{ color: "#0a0a0a" }}
+            style={{ color: "#e8420a" }}
             data-testid="btn-wa-category-cta"
           >
             <MessageCircle size={18} />

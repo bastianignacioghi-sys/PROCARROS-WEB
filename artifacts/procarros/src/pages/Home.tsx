@@ -1,7 +1,6 @@
 import { Link } from "wouter";
-import { Award, DollarSign, Layers, Clock, MessageCircle } from "lucide-react";
+import { Award, DollarSign, Layers, Clock, MessageCircle, Truck, Circle, Package, ArrowUp, Droplets, Bike, Flame, ChevronRight } from "lucide-react";
 import { categories, products } from "@/data/products";
-import CategoryCard from "@/components/CategoryCard";
 import ProductCard from "@/components/ProductCard";
 
 const WA_GENERIC = "https://wa.me/56926388832?text=Hola%2C%20me%20interesa%20cotizar%20un%20producto";
@@ -18,64 +17,47 @@ const FEATURED_IDS = [
 ];
 
 const PILLARS = [
-  {
-    icon: Award,
-    title: "Reconocidos",
-    text: "Mas de 20 anos en el mercado nacional, evolucionando continuamente en procesos y materiales.",
-  },
-  {
-    icon: DollarSign,
-    title: "Precios convenientes",
-    text: "Fabricacion local de alta calidad y productos importados seleccionados.",
-  },
-  {
-    icon: Layers,
-    title: "Portafolio",
-    text: "Si no existe lo fabricamos, si no esta en Chile podemos importarlo.",
-  },
-  {
-    icon: Clock,
-    title: "Compromiso",
-    text: "Cumplimos con los plazos de fabricacion y ofrecemos soporte de primer nivel.",
-  },
+  { icon: Award, title: "Reconocidos", text: "Mas de 20 anos en el mercado nacional, evolucionando continuamente en procesos y materiales." },
+  { icon: DollarSign, title: "Precios convenientes", text: "Fabricacion local de alta calidad y productos importados seleccionados." },
+  { icon: Layers, title: "Portafolio", text: "Si no existe lo fabricamos, si no esta en Chile podemos importarlo." },
+  { icon: Clock, title: "Compromiso", text: "Cumplimos con los plazos de fabricacion y ofrecemos soporte de primer nivel." },
 ];
 
 const CLIENT_NAMES = ["Sodimac", "Falabella", "SMU", "Cencosud", "Arauco", "CMPC", "Codelco", "BHP"];
 
-const heroImages = [
-  "https://procarros.cl/wp-content/uploads/2021/12/1yeg-300x300.jpg",
-  "https://procarros.cl/wp-content/uploads/2021/12/8fija-300x300.jpg",
-  "https://procarros.cl/wp-content/uploads/2021/12/1-2-3-4-5-300x300.png",
-  "https://procarros.cl/wp-content/uploads/2021/12/8-300x300.jpg",
-];
+const ICON_MAP: Record<string, React.ElementType> = {
+  Truck, Circle, Package, ArrowUp, Droplets, Bike, Flame, Grill: Flame,
+};
 
 export default function Home() {
-  const featuredProducts = FEATURED_IDS.map(id => products.find(p => p.id === id)).filter(Boolean) as typeof products;
+  const featuredProducts = FEATURED_IDS
+    .map(id => products.find(p => p.id === id))
+    .filter(Boolean) as typeof products;
 
   return (
-    <div style={{ backgroundColor: "#0a0a0a" }}>
-      {/* HERO */}
-      <section
-        className="relative min-h-screen flex items-center dot-pattern"
-        style={{ backgroundColor: "#0a0a0a" }}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full py-20">
-          <div className="grid lg:grid-cols-5 gap-12 items-center">
-            {/* Left */}
-            <div className="lg:col-span-3 flex flex-col gap-6">
+    <div style={{ backgroundColor: "#ffffff" }}>
+
+      {/* ── HERO ── */}
+      <section style={{ backgroundColor: "#ffffff", borderBottom: "1px solid #e5e5e5" }}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-20">
+          <div className="grid lg:grid-cols-5 gap-12 items-start">
+
+            {/* Left — headline + CTAs */}
+            <div className="lg:col-span-2 flex flex-col gap-6 lg:pt-4">
               <span
                 className="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded self-start"
-                style={{ backgroundColor: "rgba(232,66,10,0.15)", color: "#e8420a" }}
+                style={{ backgroundColor: "rgba(232,66,10,0.09)", color: "#e8420a" }}
               >
-                Hecho en Chile · +20 Anos en el Mercado
+                Hecho en Chile · +20 Anos
               </span>
 
               <h1
-                className="leading-none text-white"
+                className="leading-none"
                 style={{
                   fontFamily: "'Bebas Neue', sans-serif",
-                  fontSize: "clamp(3rem, 8vw, 6rem)",
+                  fontSize: "clamp(3rem, 7vw, 5.5rem)",
                   letterSpacing: "0.04em",
+                  color: "#111111",
                 }}
               >
                 ALIVIANANDO
@@ -83,15 +65,15 @@ export default function Home() {
                 <span style={{ color: "#e8420a" }}>LA CARGA</span>
               </h1>
 
-              <p className="text-lg leading-relaxed max-w-lg" style={{ color: "#9ca3af" }}>
+              <p className="text-base leading-relaxed" style={{ color: "#6b7280" }}>
                 Diseno, fabricacion y tecnologia para el comercio y la industria.
                 Cotiza directamente con nosotros.
               </p>
 
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-wrap gap-3">
                 <Link href="/productos">
                   <span
-                    className="btn-accent px-8 py-3 text-base font-semibold cursor-pointer inline-block"
+                    className="btn-accent px-7 py-3 text-sm font-semibold cursor-pointer inline-block"
                     data-testid="btn-ver-catalogo"
                   >
                     Ver Catalogo
@@ -101,87 +83,162 @@ export default function Home() {
                   href={WA_GENERIC}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-outline-accent px-8 py-3 text-base font-semibold inline-flex items-center gap-2"
+                  className="btn-outline-accent px-7 py-3 text-sm font-semibold inline-flex items-center gap-2"
                   data-testid="btn-wa-hero"
                 >
-                  <MessageCircle size={18} />
-                  Cotizar por WhatsApp
+                  <MessageCircle size={16} />
+                  Cotizar
                 </a>
               </div>
             </div>
 
-            {/* Right — product image collage */}
-            <div className="lg:col-span-2 grid grid-cols-2 gap-3">
-              {heroImages.map((src, i) => (
-                <div
-                  key={i}
-                  className="procarros-card flex items-center justify-center p-4"
-                  style={{ height: "140px" }}
-                >
-                  <img
-                    src={src}
-                    alt="Producto Procarros"
-                    className="max-h-full max-w-full object-contain"
-                  />
-                </div>
-              ))}
+            {/* Right — category icon cards grid */}
+            <div className="lg:col-span-3 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-3">
+              {categories.map(cat => {
+                const Icon = ICON_MAP[cat.icon] ?? Package;
+                return (
+                  <Link key={cat.id} href={`/categoria/${cat.slug}`} data-testid={`hero-card-${cat.id}`}>
+                    <div
+                      className="group flex flex-col items-center justify-center gap-3 rounded-xl cursor-pointer transition-all duration-200"
+                      style={{
+                        border: "1.5px solid #e5e5e5",
+                        backgroundColor: "#ffffff",
+                        padding: "24px 12px",
+                        minHeight: "120px",
+                      }}
+                      onMouseEnter={e => {
+                        (e.currentTarget as HTMLDivElement).style.borderColor = "#e8420a";
+                        (e.currentTarget as HTMLDivElement).style.boxShadow = "0 4px 16px rgba(232,66,10,0.12)";
+                        (e.currentTarget as HTMLDivElement).style.backgroundColor = "#fffaf9";
+                      }}
+                      onMouseLeave={e => {
+                        (e.currentTarget as HTMLDivElement).style.borderColor = "#e5e5e5";
+                        (e.currentTarget as HTMLDivElement).style.boxShadow = "none";
+                        (e.currentTarget as HTMLDivElement).style.backgroundColor = "#ffffff";
+                      }}
+                    >
+                      <div
+                        className="flex items-center justify-center rounded-xl"
+                        style={{
+                          width: 52,
+                          height: 52,
+                          backgroundColor: "rgba(232,66,10,0.08)",
+                        }}
+                      >
+                        <Icon size={26} style={{ color: "#e8420a" }} />
+                      </div>
+                      <span
+                        className="text-center leading-tight font-semibold text-xs uppercase tracking-wide"
+                        style={{ color: "#111111" }}
+                      >
+                        {cat.name}
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
       {/* STATS BAR */}
-      <div style={{ backgroundColor: "#111111", borderTop: "1px solid #222222", borderBottom: "1px solid #222222" }}>
+      <div style={{ backgroundColor: "#f7f7f7", borderBottom: "1px solid #e5e5e5" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5">
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-0 sm:divide-x divide-[#333]">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-0 sm:divide-x divide-gray-200">
             {["+20 Anos en el mercado", "Despacho a todo Chile", "Fabricacion a medida"].map((stat, i) => (
-              <div key={i} className="px-8 text-center">
-                <span className="font-semibold text-white text-sm sm:text-base">{stat}</span>
+              <div key={i} className="px-10 text-center">
+                <span className="font-semibold text-sm sm:text-base" style={{ color: "#111111" }}>{stat}</span>
               </div>
             ))}
           </div>
         </div>
       </div>
 
-      {/* CATEGORIES */}
-      <section className="py-20 px-4 sm:px-6">
+      {/* CATEGORIES SECTION */}
+      <section className="py-20 px-4 sm:px-6" style={{ backgroundColor: "#ffffff" }}>
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2
-              className="text-white mb-3"
-              style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "clamp(2rem, 5vw, 3rem)", letterSpacing: "0.05em" }}
-            >
-              NUESTROS PRODUCTOS
-            </h2>
-            <p style={{ color: "#9ca3af" }}>Encuentra el equipamiento que necesitas</p>
+          <div className="flex items-end justify-between mb-10">
+            <div>
+              <h2
+                className="mb-2"
+                style={{
+                  fontFamily: "'Bebas Neue', sans-serif",
+                  fontSize: "clamp(2rem, 5vw, 3rem)",
+                  letterSpacing: "0.05em",
+                  color: "#111111",
+                }}
+              >
+                NUESTROS PRODUCTOS
+              </h2>
+              <p style={{ color: "#6b7280" }}>Encuentra el equipamiento que necesitas</p>
+            </div>
+            <Link href="/productos">
+              <span className="hidden sm:flex items-center gap-1 text-sm font-semibold cursor-pointer" style={{ color: "#e8420a" }}>
+                Ver todos <ChevronRight size={16} />
+              </span>
+            </Link>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {categories.map(cat => (
-              <CategoryCard key={cat.id} category={cat} />
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {categories.map(cat => {
+              const Icon = ICON_MAP[cat.icon] ?? Package;
+              return (
+                <Link key={cat.id} href={`/categoria/${cat.slug}`}>
+                  <div
+                    className="procarros-card group cursor-pointer h-full flex flex-col p-6 gap-4"
+                  >
+                    <div className="flex items-start justify-between">
+                      <div
+                        className="flex items-center justify-center rounded-xl"
+                        style={{ backgroundColor: "rgba(232,66,10,0.08)", width: 52, height: 52 }}
+                      >
+                        <Icon size={26} style={{ color: "#e8420a" }} />
+                      </div>
+                      <ChevronRight size={18} className="opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: "#e8420a" }} />
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <h3 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "1.25rem", letterSpacing: "0.05em", color: "#111111" }}>
+                        {cat.name}
+                      </h3>
+                      <p className="text-sm leading-relaxed" style={{ color: "#6b7280" }}>{cat.description}</p>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* FEATURED PRODUCTS */}
-      <section className="py-20 px-4 sm:px-6" style={{ backgroundColor: "#0d0d0d" }}>
+      <section className="py-20 px-4 sm:px-6" style={{ backgroundColor: "#f7f7f7" }}>
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2
-              className="text-white mb-3"
-              style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "clamp(2rem, 5vw, 3rem)", letterSpacing: "0.05em" }}
-            >
-              PRODUCTOS MAS CONSULTADOS
-            </h2>
+          <div className="flex items-end justify-between mb-10">
+            <div>
+              <h2
+                className="mb-2"
+                style={{
+                  fontFamily: "'Bebas Neue', sans-serif",
+                  fontSize: "clamp(2rem, 5vw, 3rem)",
+                  letterSpacing: "0.05em",
+                  color: "#111111",
+                }}
+              >
+                PRODUCTOS MAS CONSULTADOS
+              </h2>
+            </div>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {featuredProducts.map(p => (
               <ProductCard key={p.id} product={p} />
             ))}
           </div>
           <div className="text-center mt-10">
             <Link href="/productos">
-              <span className="btn-outline-accent px-8 py-3 text-base cursor-pointer inline-block" data-testid="btn-catalogo-completo">
+              <span
+                className="btn-outline-accent px-8 py-3 text-base cursor-pointer inline-block"
+                data-testid="btn-catalogo-completo"
+              >
                 Ver Catalogo Completo
               </span>
             </Link>
@@ -190,12 +247,17 @@ export default function Home() {
       </section>
 
       {/* WHY PROCARROS */}
-      <section className="py-20 px-4 sm:px-6">
+      <section className="py-20 px-4 sm:px-6" style={{ backgroundColor: "#ffffff" }}>
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h2
-              className="text-white mb-3"
-              style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "clamp(2rem, 5vw, 3rem)", letterSpacing: "0.05em" }}
+              className="mb-3"
+              style={{
+                fontFamily: "'Bebas Neue', sans-serif",
+                fontSize: "clamp(2rem, 5vw, 3rem)",
+                letterSpacing: "0.05em",
+                color: "#111111",
+              }}
             >
               POR QUE PROCARROS
             </h2>
@@ -204,15 +266,15 @@ export default function Home() {
             {PILLARS.map(({ icon: Icon, title, text }) => (
               <div key={title} className="flex flex-col gap-4 p-6 procarros-card">
                 <div
-                  className="flex items-center justify-center rounded-lg self-start"
-                  style={{ backgroundColor: "rgba(232,66,10,0.12)", width: 44, height: 44 }}
+                  className="flex items-center justify-center rounded-xl self-start"
+                  style={{ backgroundColor: "rgba(232,66,10,0.08)", width: 44, height: 44 }}
                 >
                   <Icon size={22} style={{ color: "#e8420a" }} />
                 </div>
-                <h3 className="text-white font-bold text-lg uppercase" style={{ fontFamily: "'Inter', sans-serif" }}>
+                <h3 className="font-bold text-lg uppercase" style={{ fontFamily: "'Inter', sans-serif", color: "#111111" }}>
                   {title}
                 </h3>
-                <p className="text-sm leading-relaxed" style={{ color: "#9ca3af" }}>{text}</p>
+                <p className="text-sm leading-relaxed" style={{ color: "#6b7280" }}>{text}</p>
               </div>
             ))}
           </div>
@@ -224,7 +286,11 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 text-center flex flex-col items-center gap-6">
           <h2
             className="text-white"
-            style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "clamp(2rem, 6vw, 4rem)", letterSpacing: "0.05em" }}
+            style={{
+              fontFamily: "'Bebas Neue', sans-serif",
+              fontSize: "clamp(2rem, 6vw, 4rem)",
+              letterSpacing: "0.05em",
+            }}
           >
             COTIZA CON NOSOTROS
           </h2>
@@ -236,7 +302,7 @@ export default function Home() {
             target="_blank"
             rel="noopener noreferrer"
             className="bg-white font-bold px-10 py-4 rounded-lg text-lg inline-flex items-center gap-3 transition-opacity hover:opacity-90"
-            style={{ color: "#0a0a0a" }}
+            style={{ color: "#e8420a" }}
             data-testid="btn-wa-cta-banner"
           >
             <MessageCircle size={22} />
@@ -246,28 +312,33 @@ export default function Home() {
       </section>
 
       {/* CLIENTS */}
-      <section className="py-16 px-4 sm:px-6" style={{ backgroundColor: "#0d0d0d" }}>
+      <section className="py-16 px-4 sm:px-6" style={{ backgroundColor: "#f7f7f7" }}>
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-10">
             <h2
-              className="text-white mb-2"
-              style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "clamp(1.5rem, 4vw, 2.5rem)", letterSpacing: "0.05em" }}
+              className="mb-2"
+              style={{
+                fontFamily: "'Bebas Neue', sans-serif",
+                fontSize: "clamp(1.5rem, 4vw, 2.5rem)",
+                letterSpacing: "0.05em",
+                color: "#111111",
+              }}
             >
               EMPRESAS QUE CONFIAN EN NOSOTROS
             </h2>
-            <p className="text-sm" style={{ color: "#9ca3af" }}>Llevan anos eligiendo la calidad Procarros</p>
+            <p className="text-sm" style={{ color: "#6b7280" }}>Llevan anos eligiendo la calidad Procarros</p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4">
             {CLIENT_NAMES.map(name => (
               <div
                 key={name}
-                className="flex items-center justify-center rounded-lg font-bold text-sm"
+                className="flex items-center justify-center rounded-xl font-bold text-sm"
                 style={{
-                  backgroundColor: "#161616",
-                  border: "1px solid #222222",
+                  backgroundColor: "#ffffff",
+                  border: "1px solid #e5e5e5",
                   width: 120,
                   height: 56,
-                  color: "#9ca3af",
+                  color: "#6b7280",
                 }}
               >
                 {name}

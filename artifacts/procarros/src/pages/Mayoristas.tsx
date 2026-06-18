@@ -21,11 +21,11 @@ export default function Mayoristas() {
     window.open(`https://wa.me/56926388832?text=${text}`, "_blank");
   };
 
-  const inputStyle = {
-    backgroundColor: "#161616",
-    border: "1px solid #222222",
+  const inputStyle: React.CSSProperties = {
+    backgroundColor: "#f7f7f7",
+    border: "1px solid #e5e5e5",
     borderRadius: "6px",
-    color: "#ffffff",
+    color: "#111111",
     padding: "10px 14px",
     width: "100%",
     outline: "none",
@@ -33,109 +33,84 @@ export default function Mayoristas() {
   };
 
   return (
-    <div style={{ backgroundColor: "#0a0a0a", minHeight: "100vh" }}>
+    <div style={{ backgroundColor: "#ffffff", minHeight: "100vh" }}>
       {/* Hero */}
-      <section
-        className="py-16 px-4 sm:px-6"
-        style={{ backgroundColor: "#111111", borderBottom: "1px solid #222222" }}
-      >
+      <section className="py-16 px-4 sm:px-6" style={{ backgroundColor: "#f7f7f7", borderBottom: "1px solid #e5e5e5" }}>
         <div className="max-w-4xl mx-auto text-center">
           <span
             className="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded inline-block mb-6"
-            style={{ backgroundColor: "rgba(232,66,10,0.15)", color: "#e8420a" }}
+            style={{ backgroundColor: "rgba(232,66,10,0.09)", color: "#e8420a" }}
           >
             Para distribuidores
           </span>
           <h1
-            className="text-white mb-4"
-            style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "clamp(2.5rem, 7vw, 4rem)", letterSpacing: "0.05em" }}
+            className="mb-4"
+            style={{
+              fontFamily: "'Bebas Neue', sans-serif",
+              fontSize: "clamp(2.5rem, 7vw, 4rem)",
+              letterSpacing: "0.05em",
+              color: "#111111",
+            }}
           >
             CANAL MAYORISTA
           </h1>
-          <p className="text-lg leading-relaxed" style={{ color: "#9ca3af" }}>
+          <p className="text-lg leading-relaxed" style={{ color: "#6b7280" }}>
             Si eres distribuidor o empresa con alto volumen de compra, contactanos para acceder a precios especiales
             y condiciones preferenciales.
           </p>
         </div>
       </section>
 
-      {/* Benefits */}
+      {/* Benefits + Form */}
       <section className="py-16 px-4 sm:px-6">
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
             {BENEFITS.map(({ icon: Icon, title, text }) => (
               <div key={title} className="procarros-card p-6 flex flex-col gap-4">
                 <div
-                  className="flex items-center justify-center rounded-lg self-start"
-                  style={{ backgroundColor: "rgba(232,66,10,0.12)", width: 44, height: 44 }}
+                  className="flex items-center justify-center rounded-xl self-start"
+                  style={{ backgroundColor: "rgba(232,66,10,0.08)", width: 44, height: 44 }}
                 >
                   <Icon size={22} style={{ color: "#e8420a" }} />
                 </div>
-                <h3 className="text-white font-bold uppercase text-sm">{title}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: "#9ca3af" }}>{text}</p>
+                <h3 className="font-bold uppercase text-sm" style={{ color: "#111111" }}>{title}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: "#6b7280" }}>{text}</p>
               </div>
             ))}
           </div>
 
-          {/* Form */}
           <div className="max-w-xl mx-auto">
             <div
               className="rounded-xl p-8"
-              style={{ backgroundColor: "#111111", border: "1px solid #222222" }}
+              style={{ backgroundColor: "#f7f7f7", border: "1px solid #e5e5e5" }}
             >
               <h2
-                className="text-white mb-6"
-                style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "2rem", letterSpacing: "0.05em" }}
+                className="mb-6"
+                style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "2rem", letterSpacing: "0.05em", color: "#111111" }}
               >
                 SOLICITAR INFORMACION
               </h2>
               <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                {[
+                  { name: "nombre", label: "Nombre", placeholder: "Tu nombre completo", testid: "input-nombre-mayorista" },
+                  { name: "empresa", label: "Empresa", placeholder: "Nombre de tu empresa", testid: "input-empresa" },
+                  { name: "telefono", label: "Telefono", placeholder: "+56 9 XXXX XXXX", testid: "input-telefono-mayorista" },
+                ].map(field => (
+                  <div key={field.name}>
+                    <label className="block text-sm font-medium mb-2" style={{ color: "#6b7280" }}>{field.label}</label>
+                    <input
+                      name={field.name}
+                      value={form[field.name as keyof typeof form]}
+                      onChange={handleChange}
+                      placeholder={field.placeholder}
+                      style={inputStyle}
+                      required
+                      data-testid={field.testid}
+                    />
+                  </div>
+                ))}
                 <div>
-                  <label className="block text-sm font-medium mb-2" style={{ color: "#9ca3af" }}>
-                    Nombre
-                  </label>
-                  <input
-                    name="nombre"
-                    value={form.nombre}
-                    onChange={handleChange}
-                    placeholder="Tu nombre completo"
-                    style={inputStyle}
-                    required
-                    data-testid="input-nombre-mayorista"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-2" style={{ color: "#9ca3af" }}>
-                    Empresa
-                  </label>
-                  <input
-                    name="empresa"
-                    value={form.empresa}
-                    onChange={handleChange}
-                    placeholder="Nombre de tu empresa"
-                    style={inputStyle}
-                    required
-                    data-testid="input-empresa"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-2" style={{ color: "#9ca3af" }}>
-                    Telefono
-                  </label>
-                  <input
-                    name="telefono"
-                    value={form.telefono}
-                    onChange={handleChange}
-                    placeholder="+56 9 XXXX XXXX"
-                    style={inputStyle}
-                    required
-                    data-testid="input-telefono-mayorista"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-2" style={{ color: "#9ca3af" }}>
-                    Mensaje
-                  </label>
+                  <label className="block text-sm font-medium mb-2" style={{ color: "#6b7280" }}>Mensaje</label>
                   <textarea
                     name="mensaje"
                     value={form.mensaje}

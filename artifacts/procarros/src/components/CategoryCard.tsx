@@ -3,14 +3,7 @@ import { Truck, Circle, Package, ArrowUp, Droplets, Bike, Flame, ChevronRight } 
 import { type Category } from "@/data/products";
 
 const ICON_MAP: Record<string, React.ElementType> = {
-  Truck,
-  Circle,
-  Package,
-  ArrowUp,
-  Droplets,
-  Bike,
-  Flame,
-  Grill: Flame,
+  Truck, Circle, Package, ArrowUp, Droplets, Bike, Flame, Grill: Flame,
 };
 
 interface CategoryCardProps {
@@ -28,7 +21,7 @@ export default function CategoryCard({ category, productCount, showSubcategories
         <div className="flex items-start justify-between">
           <div
             className="flex items-center justify-center rounded-lg"
-            style={{ backgroundColor: "rgba(232,66,10,0.12)", width: 52, height: 52 }}
+            style={{ backgroundColor: "rgba(232,66,10,0.08)", width: 52, height: 52 }}
           >
             <Icon size={26} style={{ color: "#e8420a" }} />
           </div>
@@ -41,12 +34,12 @@ export default function CategoryCard({ category, productCount, showSubcategories
 
         <div className="flex flex-col gap-2 flex-1">
           <h3
-            className="text-white text-xl font-bebas tracking-wide"
-            style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.05em" }}
+            className="text-xl"
+            style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.05em", color: "#111111" }}
           >
             {category.name}
           </h3>
-          <p className="text-sm leading-relaxed" style={{ color: "#9ca3af" }}>
+          <p className="text-sm leading-relaxed" style={{ color: "#6b7280" }}>
             {category.description}
           </p>
           {productCount !== undefined && (
@@ -65,8 +58,8 @@ export default function CategoryCard({ category, productCount, showSubcategories
                 onClick={e => e.stopPropagation()}
               >
                 <span
-                  className="text-xs font-semibold uppercase px-2 py-1 rounded hover:opacity-80 transition-opacity cursor-pointer"
-                  style={{ backgroundColor: "rgba(232,66,10,0.15)", color: "#e8420a" }}
+                  className="text-xs font-semibold uppercase px-2 py-1 rounded hover:opacity-70 transition-opacity cursor-pointer"
+                  style={{ backgroundColor: "rgba(232,66,10,0.08)", color: "#e8420a" }}
                 >
                   {sub.name}
                 </span>

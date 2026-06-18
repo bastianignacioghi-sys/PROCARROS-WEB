@@ -28,7 +28,7 @@ export default function Navbar() {
   return (
     <header
       className="sticky top-0 z-50"
-      style={{ backgroundColor: "#111111", borderBottom: "1px solid #222222" }}
+      style={{ backgroundColor: "#ffffff", borderBottom: "1px solid #e5e5e5", boxShadow: "0 1px 4px rgba(0,0,0,0.05)" }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16">
@@ -47,7 +47,7 @@ export default function Navbar() {
                 {link.hasMega ? (
                   <button
                     className="flex items-center gap-1 px-4 py-2 text-sm font-medium rounded transition-colors"
-                    style={{ color: isActive(link.href) ? "#e8420a" : "#9ca3af" }}
+                    style={{ color: isActive(link.href) ? "#e8420a" : "#444444" }}
                     onMouseEnter={() => setMegaOpen(true)}
                     onClick={() => setMegaOpen(!megaOpen)}
                     data-testid="btn-mega-menu"
@@ -59,7 +59,7 @@ export default function Navbar() {
                   <Link href={link.href}>
                     <span
                       className="px-4 py-2 text-sm font-medium rounded transition-colors cursor-pointer block"
-                      style={{ color: isActive(link.href) ? "#e8420a" : "#9ca3af" }}
+                      style={{ color: isActive(link.href) ? "#e8420a" : "#444444" }}
                       data-testid={`link-nav-${link.label.toLowerCase()}`}
                     >
                       {link.label}
@@ -70,7 +70,11 @@ export default function Navbar() {
                 {link.hasMega && megaOpen && (
                   <div
                     className="absolute top-full left-1/2 -translate-x-1/2 mt-1 rounded-xl p-4 w-[600px] grid grid-cols-3 gap-2"
-                    style={{ backgroundColor: "#111111", border: "1px solid #222222", boxShadow: "0 20px 40px rgba(0,0,0,0.6)" }}
+                    style={{
+                      backgroundColor: "#ffffff",
+                      border: "1px solid #e5e5e5",
+                      boxShadow: "0 12px 32px rgba(0,0,0,0.10)",
+                    }}
                     onMouseEnter={() => setMegaOpen(true)}
                     onMouseLeave={() => setMegaOpen(false)}
                   >
@@ -78,16 +82,14 @@ export default function Navbar() {
                       const Icon = ICON_MAP[cat.icon] ?? Package;
                       return (
                         <Link key={cat.id} href={`/categoria/${cat.slug}`} onClick={() => setMegaOpen(false)}>
-                          <div
-                            className="flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-colors hover:bg-[#161616]"
-                          >
+                          <div className="flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-colors hover:bg-gray-50">
                             <Icon size={18} style={{ color: "#e8420a", flexShrink: 0 }} />
-                            <span className="text-sm text-white font-medium">{cat.name}</span>
+                            <span className="text-sm font-medium" style={{ color: "#111111" }}>{cat.name}</span>
                           </div>
                         </Link>
                       );
                     })}
-                    <div className="col-span-3 pt-2" style={{ borderTop: "1px solid #222222" }}>
+                    <div className="col-span-3 pt-2" style={{ borderTop: "1px solid #e5e5e5" }}>
                       <Link href="/productos" onClick={() => setMegaOpen(false)}>
                         <span className="text-sm font-semibold" style={{ color: "#e8420a" }}>
                           Ver catalogo completo →
@@ -113,7 +115,8 @@ export default function Navbar() {
           </div>
 
           <button
-            className="lg:hidden p-2 text-white"
+            className="lg:hidden p-2"
+            style={{ color: "#111111" }}
             onClick={() => setMobileOpen(!mobileOpen)}
             data-testid="btn-mobile-menu"
           >
@@ -125,15 +128,15 @@ export default function Navbar() {
       {mobileOpen && (
         <div
           className="lg:hidden fixed inset-0 top-16 z-40 flex flex-col p-6 gap-4"
-          style={{ backgroundColor: "#111111" }}
+          style={{ backgroundColor: "#ffffff" }}
         >
           {NAV_LINKS.map(link => (
             <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)}>
               <span
                 className="text-lg font-medium py-3 block"
                 style={{
-                  color: isActive(link.href) ? "#e8420a" : "#ffffff",
-                  borderBottom: "1px solid #222222",
+                  color: isActive(link.href) ? "#e8420a" : "#111111",
+                  borderBottom: "1px solid #e5e5e5",
                 }}
               >
                 {link.label}

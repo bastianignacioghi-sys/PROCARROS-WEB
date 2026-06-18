@@ -10,7 +10,7 @@ export default function WhatsAppButton() {
       className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-full font-semibold text-white text-sm"
       style={{
         backgroundColor: "#25D366",
-        boxShadow: "0 4px 20px rgba(37, 211, 102, 0.4)",
+        boxShadow: "0 4px 20px rgba(37, 211, 102, 0.35)",
       }}
     >
       <svg width="22" height="22" viewBox="0 0 24 24" fill="white">

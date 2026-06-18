@@ -16,9 +16,9 @@ export default function ProductDetail() {
 
   if (!product || !category) {
     return (
-      <div style={{ backgroundColor: "#0a0a0a", minHeight: "100vh" }} className="flex items-center justify-center">
+      <div style={{ backgroundColor: "#ffffff", minHeight: "100vh" }} className="flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-white text-3xl mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+          <h1 className="text-3xl mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif", color: "#111111" }}>
             Producto no encontrado
           </h1>
         </div>
@@ -38,7 +38,7 @@ export default function ProductDetail() {
     .slice(0, 4);
 
   return (
-    <div style={{ backgroundColor: "#0a0a0a", minHeight: "100vh" }}>
+    <div style={{ backgroundColor: "#ffffff", minHeight: "100vh" }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         <Breadcrumb
           items={[
@@ -53,7 +53,7 @@ export default function ProductDetail() {
           {/* Image */}
           <div
             className="flex items-center justify-center rounded-xl p-8"
-            style={{ backgroundColor: "#161616", border: "1px solid #222222", minHeight: 320 }}
+            style={{ backgroundColor: "#f7f7f7", border: "1px solid #e5e5e5", minHeight: 320 }}
           >
             {imgError ? (
               <div className="flex flex-col items-center gap-3" style={{ color: "#9ca3af" }}>
@@ -76,31 +76,32 @@ export default function ProductDetail() {
             {subcategory && (
               <span
                 className="text-xs font-bold uppercase px-3 py-1 rounded self-start"
-                style={{ backgroundColor: "rgba(232,66,10,0.15)", color: "#e8420a" }}
+                style={{ backgroundColor: "rgba(232,66,10,0.09)", color: "#e8420a" }}
               >
                 {subcategory.name}
               </span>
             )}
 
             <h1
-              className="text-white leading-tight"
+              className="leading-tight"
               style={{
                 fontFamily: "'Bebas Neue', sans-serif",
                 fontSize: "clamp(2rem, 5vw, 3rem)",
                 letterSpacing: "0.05em",
+                color: "#111111",
               }}
               data-testid="text-product-name"
             >
               {product.name}
             </h1>
 
-            <p className="leading-relaxed" style={{ color: "#9ca3af" }}>
+            <p className="leading-relaxed" style={{ color: "#6b7280" }}>
               {product.description}
             </p>
 
             {Object.keys(product.specs).length > 0 && (
               <div>
-                <h3 className="text-white font-semibold uppercase text-sm mb-3 tracking-wider">
+                <h3 className="font-semibold uppercase text-sm mb-3 tracking-wider" style={{ color: "#111111" }}>
                   Especificaciones Tecnicas
                 </h3>
                 <SpecTable specs={product.specs} />
@@ -130,8 +131,8 @@ export default function ProductDetail() {
         {related.length > 0 && (
           <section className="mt-16">
             <h2
-              className="text-white mb-6"
-              style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "2rem", letterSpacing: "0.05em" }}
+              className="mb-6"
+              style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "2rem", letterSpacing: "0.05em", color: "#111111" }}
             >
               PRODUCTOS RELACIONADOS
             </h2>

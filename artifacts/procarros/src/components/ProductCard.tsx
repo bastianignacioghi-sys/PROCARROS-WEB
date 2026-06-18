@@ -23,13 +23,13 @@ export default function ProductCard({ product }: ProductCardProps) {
       data-testid={`card-product-${product.id}`}
     >
       <div
-        className="relative flex items-center justify-center p-3"
-        style={{ backgroundColor: "#0a0a0a", height: "180px" }}
+        className="relative flex items-center justify-center p-4"
+        style={{ backgroundColor: "#f7f7f7", height: "180px" }}
       >
         {subcategory && (
           <span
             className="absolute top-2 left-2 text-xs font-semibold uppercase px-2 py-1 rounded"
-            style={{ backgroundColor: "rgba(232,66,10,0.15)", color: "#e8420a" }}
+            style={{ backgroundColor: "rgba(232,66,10,0.10)", color: "#e8420a" }}
           >
             {subcategory.name}
           </span>
@@ -51,10 +51,11 @@ export default function ProductCard({ product }: ProductCardProps) {
 
       <div className="flex flex-col flex-1 p-4 gap-3">
         <h3
-          className="font-bold text-white uppercase leading-tight"
+          className="font-bold uppercase leading-tight"
           style={{
             fontFamily: "'Inter', sans-serif",
             fontSize: "0.875rem",
+            color: "#111111",
             display: "-webkit-box",
             WebkitLineClamp: 2,
             WebkitBoxOrient: "vertical",
@@ -69,7 +70,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             {specEntries.map(([key, value]) => (
               <div key={key} className="flex justify-between text-xs gap-2">
                 <span style={{ color: "#9ca3af" }}>{key}</span>
-                <span className="text-white font-medium text-right">{value}</span>
+                <span className="font-medium text-right" style={{ color: "#111111" }}>{value}</span>
               </div>
             ))}
           </div>
@@ -78,7 +79,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         <div className="mt-auto flex gap-2">
           <span
             className="flex-1 text-center py-2 text-xs font-semibold rounded"
-            style={{ backgroundColor: "#222222", color: "#e8420a" }}
+            style={{ backgroundColor: "#f0f0f0", color: "#e8420a" }}
           >
             Ver Detalles
           </span>

@@ -4,7 +4,7 @@ import { categories } from "@/data/products";
 
 export default function Footer() {
   return (
-    <footer style={{ backgroundColor: "#111111", borderTop: "1px solid #222222" }}>
+    <footer style={{ backgroundColor: "#f7f7f7", borderTop: "1px solid #e5e5e5" }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="flex flex-col gap-4">
@@ -14,18 +14,18 @@ export default function Footer() {
             >
               PROCARROS
             </span>
-            <p className="text-sm leading-relaxed" style={{ color: "#9ca3af" }}>
+            <p className="text-sm leading-relaxed" style={{ color: "#6b7280" }}>
               Mas de 20 anos fabricando carros de carga, ruedas industriales y equipamiento para el comercio y la industria chilena.
             </p>
           </div>
 
           <div className="flex flex-col gap-3">
-            <h4 className="font-semibold text-white uppercase text-sm tracking-wider">Productos</h4>
+            <h4 className="font-semibold uppercase text-sm tracking-wider" style={{ color: "#111111" }}>Productos</h4>
             {categories.slice(0, 5).map(cat => (
               <Link key={cat.id} href={`/categoria/${cat.slug}`}>
                 <span
-                  className="text-sm cursor-pointer hover:text-white transition-colors block"
-                  style={{ color: "#9ca3af" }}
+                  className="text-sm cursor-pointer hover:text-[#e8420a] transition-colors block"
+                  style={{ color: "#6b7280" }}
                 >
                   {cat.name}
                 </span>
@@ -34,7 +34,7 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-col gap-3">
-            <h4 className="font-semibold text-white uppercase text-sm tracking-wider">Empresa</h4>
+            <h4 className="font-semibold uppercase text-sm tracking-wider" style={{ color: "#111111" }}>Empresa</h4>
             {[
               { label: "Inicio", href: "/" },
               { label: "Productos", href: "/productos" },
@@ -44,8 +44,8 @@ export default function Footer() {
             ].map(link => (
               <Link key={link.href} href={link.href}>
                 <span
-                  className="text-sm cursor-pointer hover:text-white transition-colors block"
-                  style={{ color: "#9ca3af" }}
+                  className="text-sm cursor-pointer hover:text-[#e8420a] transition-colors block"
+                  style={{ color: "#6b7280" }}
                 >
                   {link.label}
                 </span>
@@ -54,29 +54,24 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-col gap-3">
-            <h4 className="font-semibold text-white uppercase text-sm tracking-wider">Contacto</h4>
-            <div className="flex items-center gap-2" style={{ color: "#9ca3af" }}>
-              <Phone size={14} style={{ color: "#e8420a", flexShrink: 0 }} />
-              <span className="text-sm">+569 26388832</span>
-            </div>
-            <div className="flex items-center gap-2" style={{ color: "#9ca3af" }}>
-              <Phone size={14} style={{ color: "#e8420a", flexShrink: 0 }} />
-              <span className="text-sm">+569 63682810</span>
-            </div>
-            <div className="flex items-center gap-2" style={{ color: "#9ca3af" }}>
-              <Mail size={14} style={{ color: "#e8420a", flexShrink: 0 }} />
-              <span className="text-sm">ventas@procarros.cl</span>
-            </div>
-            <div className="flex items-center gap-2" style={{ color: "#9ca3af" }}>
-              <MapPin size={14} style={{ color: "#e8420a", flexShrink: 0 }} />
-              <span className="text-sm">Baquedano 561, San Bernardo</span>
-            </div>
+            <h4 className="font-semibold uppercase text-sm tracking-wider" style={{ color: "#111111" }}>Contacto</h4>
+            {[
+              { Icon: Phone, text: "+569 26388832" },
+              { Icon: Phone, text: "+569 63682810" },
+              { Icon: Mail, text: "ventas@procarros.cl" },
+              { Icon: MapPin, text: "Baquedano 561, San Bernardo" },
+            ].map(({ Icon, text }) => (
+              <div key={text} className="flex items-center gap-2">
+                <Icon size={14} style={{ color: "#e8420a", flexShrink: 0 }} />
+                <span className="text-sm" style={{ color: "#6b7280" }}>{text}</span>
+              </div>
+            ))}
           </div>
         </div>
 
         <div
           className="mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4"
-          style={{ borderTop: "1px solid #222222" }}
+          style={{ borderTop: "1px solid #e5e5e5" }}
         >
           <span className="text-xs" style={{ color: "#9ca3af" }}>
             © 2024 Procarros — Todos los derechos reservados
