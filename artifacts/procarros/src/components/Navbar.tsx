@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X, ChevronDown, Truck, Circle, Package, ArrowUp, Droplets, Bike, Flame } from "lucide-react";
 import { categories } from "@/data/products";
+import logo from "@assets/LOGO.ROJO_1781882188680.webp";
 
 const ICON_MAP: Record<string, React.ElementType> = {
   Truck, Circle, Package, ArrowUp, Droplets, Bike, Flame, Grill: Flame,
@@ -33,12 +34,12 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16">
           <Link href="/" data-testid="link-logo">
-            <span
-              className="text-3xl cursor-pointer"
-              style={{ fontFamily: "'Bebas Neue', sans-serif", color: "#e8420a", letterSpacing: "0.05em" }}
-            >
-              PROCARROS
-            </span>
+            <img
+              src={logo}
+              alt="Procarros"
+              className="cursor-pointer"
+              style={{ height: 38, width: "auto" }}
+            />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-1" onMouseLeave={() => setMegaOpen(false)}>
