@@ -1,7 +1,6 @@
 import { Link } from "wouter";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { categories } from "@/data/products";
-import logo from "@assets/LOGO.ROJO_1781882188680.webp";
 
 export default function Footer() {
   return (
@@ -10,9 +9,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="flex flex-col gap-4">
             <img
-              src={logo}
+              src="/logo.webp"
               alt="Procarros"
-              style={{ height: 42, width: "auto" }}
+              style={{ height: 58, width: "auto" }}
             />
             <p className="text-sm leading-relaxed" style={{ color: "#6b7280" }}>
               Mas de 20 anos fabricando carros de carga, ruedas industriales y equipamiento para el comercio y la industria chilena.
