@@ -35,6 +35,104 @@ const HERO_IMAGES = [
   "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1781886682/Gemini_Generated_Image_kc92phkc92phkc92_jmej3m.png",
 ];
 
+const HERO_CATEGORIES = [
+  { slug: "carros",          cta: "Conoce nuestros carros" },
+  { slug: "ruedas",          cta: "Ver nuestras ruedas" },
+  { slug: "maquinaria-carga",cta: "Ver maquinaria" },
+  { slug: "escaleras",       cta: "Ver escaleras" },
+];
+
+function FlipCard({ cat, Icon, cta }: { cat: { name: string; slug: string }; Icon: React.ElementType; cta: string }) {
+  const [flipped, setFlipped] = useState(false);
+  return (
+    <div
+      style={{ perspective: 1000, height: 180 }}
+      onMouseEnter={() => setFlipped(true)}
+      onMouseLeave={() => setFlipped(false)}
+    >
+      <div
+        style={{
+          position: "relative",
+          width: "100%",
+          height: "100%",
+          transformStyle: "preserve-3d",
+          transition: "transform 0.55s cubic-bezier(0.4,0.2,0.2,1)",
+          transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
+        }}
+      >
+        {/* Front */}
+        <div
+          style={{
+            position: "absolute", inset: 0,
+            backfaceVisibility: "hidden",
+            WebkitBackfaceVisibility: "hidden",
+            backgroundColor: "rgba(255,255,255,0.12)",
+            backdropFilter: "blur(10px)",
+            WebkitBackdropFilter: "blur(10px)",
+            border: "1.5px solid rgba(255,255,255,0.25)",
+            borderRadius: 20,
+            display: "flex", flexDirection: "column",
+            alignItems: "center", justifyContent: "center", gap: 14,
+          }}
+        >
+          <div style={{
+            width: 72, height: 72, borderRadius: 16,
+            backgroundColor: "#e8420a",
+            display: "flex", alignItems: "center", justifyContent: "center",
+          }}>
+            <Icon size={38} style={{ color: "#ffffff" }} />
+          </div>
+          <span style={{
+            fontWeight: 700, fontSize: 12,
+            letterSpacing: "0.08em", textTransform: "uppercase",
+            color: "#ffffff", textAlign: "center", lineHeight: 1.3, padding: "0 12px",
+          }}>
+            {cat.name}
+          </span>
+        </div>
+
+        {/* Back */}
+        <div
+          style={{
+            position: "absolute", inset: 0,
+            backfaceVisibility: "hidden",
+            WebkitBackfaceVisibility: "hidden",
+            transform: "rotateY(180deg)",
+            backgroundColor: "#e8420a",
+            borderRadius: 20,
+            display: "flex", flexDirection: "column",
+            alignItems: "center", justifyContent: "center", gap: 12, padding: 20,
+          }}
+        >
+          <div style={{
+            width: 64, height: 64, borderRadius: 14,
+            backgroundColor: "rgba(255,255,255,0.2)",
+            display: "flex", alignItems: "center", justifyContent: "center",
+          }}>
+            <Icon size={34} style={{ color: "#ffffff" }} />
+          </div>
+          <span style={{
+            fontWeight: 700, fontSize: 12,
+            letterSpacing: "0.08em", textTransform: "uppercase",
+            color: "#ffffff", textAlign: "center", lineHeight: 1.3,
+          }}>
+            {cat.name}
+          </span>
+          <span style={{
+            fontSize: 11, color: "rgba(255,255,255,0.9)",
+            textAlign: "center", lineHeight: 1.5,
+            padding: "6px 12px",
+            backgroundColor: "rgba(0,0,0,0.15)",
+            borderRadius: 20,
+          }}>
+            {cta} →
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   const featuredProducts = FEATURED_IDS
     .map(id => products.find(p => p.id === id))
@@ -50,167 +148,118 @@ export default function Home() {
     <div style={{ backgroundColor: "#ffffff" }}>
 
       {/* ── HERO ── */}
-      <section style={{ backgroundColor: "#ffffff", borderBottom: "1px solid #e5e5e5", overflow: "hidden" }}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
-          <div className="grid lg:grid-cols-5 gap-6 items-stretch">
+      <section style={{ position: "relative", overflow: "hidden", minHeight: 620, borderBottom: "1px solid #e5e5e5" }}>
 
-            {/* Left — auto-sliding carousel */}
-            <div
-              className="lg:col-span-3 relative rounded-2xl overflow-hidden"
-              style={{ minHeight: 520 }}
-            >
-              {/* Slides */}
-              {HERO_IMAGES.map((src, i) => (
-                <img
-                  key={i}
-                  src={src}
-                  alt={`Procarros imagen ${i + 1}`}
-                  className="absolute inset-0 w-full h-full object-cover"
-                  style={{
-                    opacity: i === slide ? 1 : 0,
-                    transition: "opacity 0.9s ease-in-out",
-                  }}
-                />
-              ))}
+        {/* Full-bleed carousel background */}
+        {HERO_IMAGES.map((src, i) => (
+          <img
+            key={i}
+            src={src}
+            alt={`Procarros imagen ${i + 1}`}
+            style={{
+              position: "absolute", inset: 0,
+              width: "100%", height: "100%", objectFit: "cover",
+              opacity: i === slide ? 1 : 0,
+              transition: "opacity 1s ease-in-out",
+            }}
+          />
+        ))}
 
-              {/* Bottom gradient — headline overlay */}
-              <div
-                className="absolute inset-0"
+        {/* Gradient overlay — strong on left for text, softer in center */}
+        <div style={{
+          position: "absolute", inset: 0, pointerEvents: "none",
+          background: "linear-gradient(to right, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.45) 100%)",
+        }} />
+
+        {/* Content over the image */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6" style={{ position: "relative", zIndex: 1, paddingTop: 80, paddingBottom: 80 }}>
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+
+            {/* Left — headline + CTAs */}
+            <div className="flex flex-col gap-6">
+              <span
+                className="text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded self-start"
+                style={{ backgroundColor: "#e8420a", color: "#ffffff" }}
+              >
+                Hecho en Chile · +20 Anos
+              </span>
+              <h1
+                className="leading-none"
                 style={{
-                  background: "linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.18) 55%, transparent 100%)",
-                  pointerEvents: "none",
+                  fontFamily: "'Bebas Neue', sans-serif",
+                  fontSize: "clamp(3.5rem, 7vw, 6rem)",
+                  letterSpacing: "0.04em",
+                  color: "#ffffff",
+                  textShadow: "0 2px 24px rgba(0,0,0,0.5)",
                 }}
-              />
-
-              {/* Right-edge fade to white — blends into category grid */}
-              <div
-                className="absolute inset-0"
-                style={{
-                  background: "linear-gradient(to right, transparent 55%, #ffffff 100%)",
-                  pointerEvents: "none",
-                }}
-              />
-
-              {/* Text overlay */}
-              <div className="absolute bottom-0 left-0 right-0 p-7" style={{ paddingRight: "28%" }}>
-                <span
-                  className="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded inline-block mb-3"
-                  style={{ backgroundColor: "rgba(232,66,10,0.85)", color: "#ffffff" }}
-                >
-                  Hecho en Chile · +20 Anos
-                </span>
-                <h1
-                  className="leading-none mb-4"
-                  style={{
-                    fontFamily: "'Bebas Neue', sans-serif",
-                    fontSize: "clamp(2.4rem, 5vw, 4rem)",
-                    letterSpacing: "0.04em",
-                    color: "#ffffff",
-                    textShadow: "0 2px 12px rgba(0,0,0,0.4)",
-                  }}
-                >
-                  ALIVIANANDO
-                  <br />
-                  <span style={{ color: "#e8420a" }}>LA CARGA</span>
-                </h1>
-                <p className="text-sm leading-relaxed mb-5" style={{ color: "rgba(255,255,255,0.85)" }}>
-                  Diseno, fabricacion y tecnologia para el comercio y la industria.
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  <Link href="/productos">
-                    <span
-                      className="btn-accent px-5 py-2.5 text-sm font-semibold cursor-pointer inline-block"
-                      data-testid="btn-ver-catalogo"
-                    >
-                      Ver Catalogo
-                    </span>
-                  </Link>
-                  <a
-                    href={WA_GENERIC}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded"
-                    style={{
-                      backgroundColor: "rgba(255,255,255,0.15)",
-                      color: "#ffffff",
-                      border: "1.5px solid rgba(255,255,255,0.5)",
-                      backdropFilter: "blur(4px)",
-                    }}
-                    data-testid="btn-wa-hero"
+              >
+                ALIVIANANDO
+                <br />
+                <span style={{ color: "#e8420a" }}>LA CARGA</span>
+              </h1>
+              <p className="text-base leading-relaxed" style={{ color: "rgba(255,255,255,0.85)", maxWidth: 420 }}>
+                Diseno, fabricacion y tecnologia para el comercio y la industria chilena. Cotiza directamente con nosotros.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Link href="/productos">
+                  <span
+                    className="btn-accent px-7 py-3 text-sm font-semibold cursor-pointer inline-block"
+                    data-testid="btn-ver-catalogo"
                   >
-                    <MessageCircle size={15} />
-                    Cotizar
-                  </a>
-                </div>
-              </div>
-
-              {/* Slide dots */}
-              <div className="absolute bottom-4 right-4 flex gap-2" style={{ paddingRight: "5%" }}>
-                {HERO_IMAGES.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setSlide(i)}
-                    style={{
-                      width: i === slide ? 20 : 8,
-                      height: 8,
-                      borderRadius: 4,
-                      border: "none",
-                      cursor: "pointer",
-                      transition: "all 0.3s ease",
-                      backgroundColor: i === slide ? "#e8420a" : "rgba(255,255,255,0.5)",
-                    }}
-                  />
-                ))}
+                    Ver Catalogo
+                  </span>
+                </Link>
+                <a
+                  href={WA_GENERIC}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-7 py-3 text-sm font-semibold rounded"
+                  style={{
+                    backgroundColor: "rgba(255,255,255,0.12)",
+                    color: "#ffffff",
+                    border: "1.5px solid rgba(255,255,255,0.45)",
+                    backdropFilter: "blur(6px)",
+                  }}
+                  data-testid="btn-wa-hero"
+                >
+                  <MessageCircle size={16} />
+                  Cotizar
+                </a>
               </div>
             </div>
 
-            {/* Right — category icon cards grid (4 main categories) */}
-            <div className="lg:col-span-2 grid grid-cols-2 gap-3 content-center">
-              {categories.filter(cat => !["portabidones","bicicletero","estufas","parrillas"].includes(cat.slug)).map(cat => {
+            {/* Right — flip cards 2×2 */}
+            <div className="grid grid-cols-2 gap-5">
+              {HERO_CATEGORIES.map(({ slug, cta }) => {
+                const cat = categories.find(c => c.slug === slug);
+                if (!cat) return null;
                 const Icon = ICON_MAP[cat.icon] ?? Package;
                 return (
-                  <Link key={cat.id} href={`/categoria/${cat.slug}`} data-testid={`hero-card-${cat.id}`}>
-                    <div
-                      className="group flex flex-col items-center justify-center gap-3 rounded-xl cursor-pointer transition-all duration-200"
-                      style={{
-                        border: "1.5px solid #e5e5e5",
-                        backgroundColor: "#ffffff",
-                        padding: "24px 12px",
-                        minHeight: "120px",
-                      }}
-                      onMouseEnter={e => {
-                        (e.currentTarget as HTMLDivElement).style.borderColor = "#e8420a";
-                        (e.currentTarget as HTMLDivElement).style.boxShadow = "0 4px 16px rgba(232,66,10,0.12)";
-                        (e.currentTarget as HTMLDivElement).style.backgroundColor = "#fffaf9";
-                      }}
-                      onMouseLeave={e => {
-                        (e.currentTarget as HTMLDivElement).style.borderColor = "#e5e5e5";
-                        (e.currentTarget as HTMLDivElement).style.boxShadow = "none";
-                        (e.currentTarget as HTMLDivElement).style.backgroundColor = "#ffffff";
-                      }}
-                    >
-                      <div
-                        className="flex items-center justify-center rounded-xl"
-                        style={{
-                          width: 52,
-                          height: 52,
-                          backgroundColor: "rgba(232,66,10,0.08)",
-                        }}
-                      >
-                        <Icon size={26} style={{ color: "#e8420a" }} />
-                      </div>
-                      <span
-                        className="text-center leading-tight font-semibold text-xs uppercase tracking-wide"
-                        style={{ color: "#111111" }}
-                      >
-                        {cat.name}
-                      </span>
-                    </div>
+                  <Link key={slug} href={`/categoria/${slug}`} data-testid={`hero-card-${cat.id}`}>
+                    <FlipCard cat={cat} Icon={Icon} cta={cta} />
                   </Link>
                 );
               })}
             </div>
           </div>
+        </div>
+
+        {/* Slide dots — bottom center */}
+        <div style={{
+          position: "absolute", bottom: 24, left: "50%",
+          transform: "translateX(-50%)", display: "flex", gap: 8, zIndex: 2,
+        }}>
+          {HERO_IMAGES.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setSlide(i)}
+              style={{
+                width: i === slide ? 24 : 8, height: 8, borderRadius: 4,
+                border: "none", cursor: "pointer", transition: "all 0.3s ease",
+                backgroundColor: i === slide ? "#e8420a" : "rgba(255,255,255,0.45)",
+              }}
+            />
+          ))}
         </div>
       </section>
 
