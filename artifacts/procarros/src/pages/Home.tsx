@@ -198,7 +198,7 @@ export default function Home() {
                 <span style={{ color: "#e8420a" }}>LA CARGA</span>
               </h1>
               <p className="text-base leading-relaxed" style={{ color: "rgba(255,255,255,0.85)", maxWidth: 420 }}>
-                Diseno, fabricacion y tecnologia para el comercio y la industria chilena. Cotiza directamente con nosotros.
+                Diseño, fabricacion y tecnologia para el comercio y la industria chilena. Cotiza directamente con nosotros.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link href="/productos">
