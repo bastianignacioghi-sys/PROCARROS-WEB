@@ -9,9 +9,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="flex flex-col gap-4">
             <img
-              src="/logo.webp"
+              src="/logo-procarros.png"
               alt="Procarros"
-              style={{ height: 58, width: "auto" }}
+              style={{ height: 72, width: "auto" }}
             />
             <p className="text-sm leading-relaxed" style={{ color: "#6b7280" }}>
               Mas de 20 anos fabricando carros de carga, ruedas industriales y equipamiento para el comercio y la industria chilena.

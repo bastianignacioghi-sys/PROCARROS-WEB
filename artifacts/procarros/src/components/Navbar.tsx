@@ -31,13 +31,13 @@ export default function Navbar() {
       style={{ backgroundColor: "#ffffff", borderBottom: "1px solid #e5e5e5", boxShadow: "0 1px 4px rgba(0,0,0,0.05)" }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-[72px]">
+        <div className="flex items-center justify-between h-24">
           <Link href="/" data-testid="link-logo">
             <img
-              src="/logo.webp"
+              src="/logo-procarros.png"
               alt="Procarros"
               className="cursor-pointer"
-              style={{ height: 58, width: "auto" }}
+              style={{ height: 90, width: "auto" }}
             />
           </Link>
 
