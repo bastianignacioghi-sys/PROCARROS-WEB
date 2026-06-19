@@ -276,6 +276,32 @@ export default function Home() {
         </div>
       </div>
 
+      {/* CLIENT MARQUEE */}
+      <div style={{ backgroundColor: "#ffffff", borderBottom: "1px solid #e5e5e5", overflow: "hidden", position: "relative", padding: "20px 0" }}>
+        {/* Fade masks on edges */}
+        <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 80, background: "linear-gradient(to right, #ffffff, transparent)", zIndex: 1, pointerEvents: "none" }} />
+        <div style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: 80, background: "linear-gradient(to left, #ffffff, transparent)", zIndex: 1, pointerEvents: "none" }} />
+        <div className="marquee-track">
+          {[...CLIENT_NAMES, ...CLIENT_NAMES].map((name, i) => (
+            <div
+              key={i}
+              className="flex items-center justify-center font-bold text-sm rounded-xl flex-shrink-0"
+              style={{
+                backgroundColor: "#f7f7f7",
+                border: "1px solid #e5e5e5",
+                width: 140,
+                height: 52,
+                marginRight: 16,
+                color: "#6b7280",
+                letterSpacing: "0.04em",
+              }}
+            >
+              {name}
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* CATEGORIES SECTION */}
       <section className="py-20 px-4 sm:px-6" style={{ backgroundColor: "#ffffff" }}>
         <div className="max-w-7xl mx-auto">
@@ -432,42 +458,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CLIENTS */}
-      <section className="py-16 px-4 sm:px-6" style={{ backgroundColor: "#f7f7f7" }}>
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-10">
-            <h2
-              className="mb-2"
-              style={{
-                fontFamily: "'Bebas Neue', sans-serif",
-                fontSize: "clamp(1.5rem, 4vw, 2.5rem)",
-                letterSpacing: "0.05em",
-                color: "#111111",
-              }}
-            >
-              EMPRESAS QUE CONFIAN EN NOSOTROS
-            </h2>
-            <p className="text-sm" style={{ color: "#6b7280" }}>Llevan años eligiendo la calidad Procarros</p>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            {CLIENT_NAMES.map(name => (
-              <div
-                key={name}
-                className="flex items-center justify-center rounded-xl font-bold text-sm"
-                style={{
-                  backgroundColor: "#ffffff",
-                  border: "1px solid #e5e5e5",
-                  width: 120,
-                  height: 56,
-                  color: "#6b7280",
-                }}
-              >
-                {name}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
