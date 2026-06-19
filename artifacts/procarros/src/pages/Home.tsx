@@ -18,7 +18,7 @@ const FEATURED_IDS = [
 ];
 
 const PILLARS = [
-  { icon: Award, title: "Reconocidos", text: "Mas de 20 anos en el mercado nacional, evolucionando continuamente en procesos y materiales." },
+  { icon: Award, title: "Reconocidos", text: "Mas de 20 años en el mercado nacional, evolucionando continuamente en procesos y materiales." },
   { icon: DollarSign, title: "Precios convenientes", text: "Fabricacion local de alta calidad y productos importados seleccionados." },
   { icon: Layers, title: "Portafolio", text: "Si no existe lo fabricamos, si no esta en Chile podemos importarlo." },
   { icon: Clock, title: "Compromiso", text: "Cumplimos con los plazos de fabricacion y ofrecemos soporte de primer nivel." },
@@ -181,7 +181,7 @@ export default function Home() {
                 className="text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded self-start"
                 style={{ backgroundColor: "#e8420a", color: "#ffffff" }}
               >
-                Hecho en Chile · +20 Anos
+                Hecho en Chile · +20 Años
               </span>
               <h1
                 className="leading-none"
@@ -267,7 +267,7 @@ export default function Home() {
       <div style={{ backgroundColor: "#f7f7f7", borderBottom: "1px solid #e5e5e5" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5">
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-0 sm:divide-x divide-gray-200">
-            {["+20 Anos en el mercado", "Despacho a todo Chile", "Fabricacion a medida"].map((stat, i) => (
+            {["+20 Años en el mercado", "Despacho a todo Chile", "Fabricacion a medida"].map((stat, i) => (
               <div key={i} className="px-10 text-center">
                 <span className="font-semibold text-sm sm:text-base" style={{ color: "#111111" }}>{stat}</span>
               </div>
@@ -447,7 +447,7 @@ export default function Home() {
             >
               EMPRESAS QUE CONFIAN EN NOSOTROS
             </h2>
-            <p className="text-sm" style={{ color: "#6b7280" }}>Llevan anos eligiendo la calidad Procarros</p>
+            <p className="text-sm" style={{ color: "#6b7280" }}>Llevan años eligiendo la calidad Procarros</p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4">
             {CLIENT_NAMES.map(name => (

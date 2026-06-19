@@ -14,7 +14,7 @@ export default function Footer() {
               className="!h-auto object-contain max-w-[250px]"
             />
             <p className="text-sm leading-relaxed" style={{ color: "#6b7280" }}>
-              Mas de 20 anos fabricando carros de carga, ruedas industriales y equipamiento para el comercio y la industria chilena.
+              Mas de 20 años fabricando carros de carga, ruedas industriales y equipamiento para el comercio y la industria chilena.
             </p>
           </div>
 

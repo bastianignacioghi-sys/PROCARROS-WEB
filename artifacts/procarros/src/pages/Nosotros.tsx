@@ -2,7 +2,7 @@ import { Award, Star, Wrench, Clock, MapPin, Phone, Mail } from "lucide-react";
 
 const VALUES = [
   { icon: Award, title: "Calidad", text: "Materiales de primera seleccion y procesos de fabricacion rigurosos en cada producto." },
-  { icon: Star, title: "Experiencia", text: "Mas de 20 anos en el mercado industrial y comercial chileno nos respaldan." },
+  { icon: Star, title: "Experiencia", text: "Mas de 20 años en el mercado industrial y comercial chileno nos respaldan." },
   { icon: Wrench, title: "Fabricacion Propia", text: "Produccion nacional que nos permite personalizar y adaptar a las necesidades del cliente." },
   { icon: Clock, title: "Compromiso", text: "Plazos cumplidos, atencion personalizada y soporte post-venta de primer nivel." },
 ];
@@ -72,7 +72,7 @@ export default function Nosotros() {
 
             <div className="grid grid-cols-2 gap-4">
               {[
-                { value: "+20", label: "Anos de experiencia" },
+                { value: "+20", label: "Años de experiencia" },
                 { value: "100%", label: "Fabricacion nacional" },
                 { value: "Todo", label: "Chile cubierto" },
                 { value: "+500", label: "Clientes activos" },
