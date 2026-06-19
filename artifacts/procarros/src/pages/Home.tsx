@@ -52,12 +52,12 @@ export default function Home() {
       {/* ── HERO ── */}
       <section style={{ backgroundColor: "#ffffff", borderBottom: "1px solid #e5e5e5", overflow: "hidden" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
-          <div className="grid lg:grid-cols-5 gap-8 items-center">
+          <div className="grid lg:grid-cols-5 gap-6 items-stretch">
 
             {/* Left — auto-sliding carousel */}
             <div
-              className="lg:col-span-2 relative rounded-2xl overflow-hidden"
-              style={{ minHeight: 380 }}
+              className="lg:col-span-3 relative rounded-2xl overflow-hidden"
+              style={{ minHeight: 520 }}
             >
               {/* Slides */}
               {HERO_IMAGES.map((src, i) => (
@@ -164,9 +164,9 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right — category icon cards grid (unchanged) */}
-            <div className="lg:col-span-3 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-3">
-              {categories.map(cat => {
+            {/* Right — category icon cards grid (4 main categories) */}
+            <div className="lg:col-span-2 grid grid-cols-2 gap-3 content-center">
+              {categories.filter(cat => !["portabidones","bicicletero","estufas","parrillas"].includes(cat.slug)).map(cat => {
                 const Icon = ICON_MAP[cat.icon] ?? Package;
                 return (
                   <Link key={cat.id} href={`/categoria/${cat.slug}`} data-testid={`hero-card-${cat.id}`}>
