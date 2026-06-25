@@ -27,7 +27,7 @@ export default function Contacto() {
 
   const CONTACT_INFO = [
     { icon: Phone, label: "Telefono", lines: ["+569 26388832", "+569 63682810"] },
-    { icon: Mail, label: "Correo electronico", lines: ["ventas@procarros.cl", "ventasinacar@gmail.com"] },
+    { icon: Mail, label: "Correo electronico", lines: ["ventas@procarros.cl"] },
     { icon: MapPin, label: "Direccion", lines: ["Baquedano 561", "San Bernardo, Santiago, Chile"] },
     { icon: Clock, label: "Horario de atencion", lines: ["Lunes a Viernes: 9:00 - 17:00"] },
   ];
