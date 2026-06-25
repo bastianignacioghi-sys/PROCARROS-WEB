@@ -146,7 +146,6 @@ export default function Home() {
 
   return (
     <div style={{ backgroundColor: "#ffffff" }}>
-
       {/* ── HERO ── */}
       <section style={{ position: "relative", overflow: "hidden", minHeight: 620, borderBottom: "1px solid #e5e5e5" }}>
 
@@ -262,7 +261,6 @@ export default function Home() {
           ))}
         </div>
       </section>
-
       {/* STATS BAR */}
       <div style={{ backgroundColor: "#f7f7f7", borderBottom: "1px solid #e5e5e5" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5">
@@ -275,7 +273,6 @@ export default function Home() {
           </div>
         </div>
       </div>
-
       {/* CLIENT MARQUEE */}
       <div style={{ backgroundColor: "#ffffff", borderBottom: "1px solid #e5e5e5", overflow: "hidden", position: "relative", padding: "20px 0" }}>
         {/* Fade masks on edges */}
@@ -301,7 +298,6 @@ export default function Home() {
           ))}
         </div>
       </div>
-
       {/* CATEGORIES SECTION */}
       <section className="py-20 px-4 sm:px-6" style={{ backgroundColor: "#ffffff" }}>
         <div className="max-w-7xl mx-auto">
@@ -356,7 +352,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* FEATURED PRODUCTS */}
       <section className="py-20 px-4 sm:px-6" style={{ backgroundColor: "#f7f7f7" }}>
         <div className="max-w-7xl mx-auto">
@@ -392,7 +387,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* WHY PROCARROS */}
       <section className="py-20 px-4 sm:px-6" style={{ backgroundColor: "#ffffff" }}>
         <div className="max-w-7xl mx-auto">
@@ -405,9 +399,7 @@ export default function Home() {
                 letterSpacing: "0.05em",
                 color: "#111111",
               }}
-            >
-              POR QUE PROCARROS
-            </h2>
+            >PERO, ¿POR QUÉ PROCARROS?</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {PILLARS.map(({ icon: Icon, title, text }) => (
@@ -427,7 +419,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* CTA BANNER */}
       <section style={{ backgroundColor: "#e8420a" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 text-center flex flex-col items-center gap-6">
@@ -457,7 +448,6 @@ export default function Home() {
           </a>
         </div>
       </section>
-
     </div>
   );
 }
