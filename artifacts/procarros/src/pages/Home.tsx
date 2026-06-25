@@ -388,11 +388,11 @@ export default function Home() {
         </div>
       </section>
       {/* WHY PROCARROS */}
-      <section className="py-20 px-4 sm:px-6" style={{ backgroundColor: "#ffffff" }}>
+      <section className="py-20 px-4 sm:px-6 bg-ring" style={{ backgroundColor: "#ffffff" }}>
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h2
-              className="mb-3"
+              className="mb-3 text-background"
               style={{
                 fontFamily: "'Bebas Neue', sans-serif",
                 fontSize: "clamp(2rem, 5vw, 3rem)",
