@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { Award, DollarSign, Layers, Clock, MessageCircle, Truck, Circle, Package, ArrowUp, Droplets, Bike, Flame, ChevronRight } from "lucide-react";
 import { categories, products } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
+import CategoryCard from "@/components/CategoryCard";
 
 const WA_GENERIC = "https://wa.me/56926388832?text=Hola%2C%20me%20interesa%20cotizar%20un%20producto";
 
@@ -323,32 +324,9 @@ export default function Home() {
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {categories.map(cat => {
-              const Icon = ICON_MAP[cat.icon] ?? Package;
-              return (
-                <Link key={cat.id} href={`/categoria/${cat.slug}`}>
-                  <div
-                    className="procarros-card group cursor-pointer h-full flex flex-col p-6 gap-4"
-                  >
-                    <div className="flex items-start justify-between">
-                      <div
-                        className="flex items-center justify-center rounded-xl"
-                        style={{ backgroundColor: "rgba(232,66,10,0.08)", width: 52, height: 52 }}
-                      >
-                        <Icon size={26} style={{ color: "#e8420a" }} />
-                      </div>
-                      <ChevronRight size={18} className="opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: "#e8420a" }} />
-                    </div>
-                    <div className="flex flex-col gap-1">
-                      <h3 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "1.25rem", letterSpacing: "0.05em", color: "#111111" }}>
-                        {cat.name}
-                      </h3>
-                      <p className="text-sm leading-relaxed" style={{ color: "#6b7280" }}>{cat.description}</p>
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
+            {categories.map(cat => (
+              <CategoryCard key={cat.id} category={cat} />
+            ))}
           </div>
         </div>
       </section>
