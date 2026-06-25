@@ -33,7 +33,7 @@ export const categories: Category[] = [
       { id: "carros-planos", slug: "carros-planos", name: "Carros Planos" },
       { id: "carros-comunitarios", slug: "carros-comunitarios", name: "Carros Comunitarios" },
       { id: "carros-gas", slug: "carros-gas", name: "Carros para Gas" },
-      { id: "carros-especifico", slug: "carros-especifico", name: "Uso Específico" },
+      { id: "carros-especifico", slug: "carros-especifico", name: "Carros de Oxígeno" },
       { id: "otros-carros", slug: "otros-carros", name: "Otros Carros" },
     ]
   },
