@@ -30,7 +30,7 @@ export const categories: Category[] = [
     icon: "Truck",
     subcategories: [
       { id: "carros-yeguas", slug: "carros-yeguas", name: "Carros Yegua" },
-      { id: "carros-planos", slug: "carros-planos", name: "Carros Planos" },
+      { id: "carros-planos", slug: "carros-planos", name: "Carros para Construcción" },
       { id: "carros-comunitarios", slug: "carros-comunitarios", name: "Carros Comunitarios" },
       { id: "carros-gas", slug: "carros-gas", name: "Carros para Gas" },
       { id: "carros-especifico", slug: "carros-especifico", name: "Carros de Oxígeno" },
