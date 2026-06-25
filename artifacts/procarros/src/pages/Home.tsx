@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Award, DollarSign, Layers, Clock, MessageCircle, Truck, Circle, Package, ArrowUp, Droplets, Bike, Flame, ChevronRight } from "lucide-react";
-import { CarroYeguaIcon, RuedaIndustrialIcon, MaquinariaIcon, EscaleraIcon } from "@/components/HeroIcons";
 import { categories, products } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 
@@ -28,11 +27,7 @@ const PILLARS = [
 const CLIENT_NAMES = ["Sodimac", "Falabella", "SMU", "Cencosud", "Arauco", "CMPC", "Codelco", "BHP"];
 
 const ICON_MAP: Record<string, React.ElementType> = {
-  Truck: CarroYeguaIcon,
-  Circle: RuedaIndustrialIcon,
-  Package: MaquinariaIcon,
-  ArrowUp: EscaleraIcon,
-  Droplets, Bike, Flame, Grill: Flame,
+  Truck, Circle, Package, ArrowUp, Droplets, Bike, Flame, Grill: Flame,
 };
 
 const HERO_IMAGES = [
