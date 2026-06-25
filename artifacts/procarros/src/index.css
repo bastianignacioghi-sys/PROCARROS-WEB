@@ -176,6 +176,14 @@
   --pc-accent: #e8420a;
   --pc-accent-light: rgba(232, 66, 10, 0.10);
   --pc-accent-border: rgba(232, 66, 10, 0.25);
+
+  /* Paleta ampliada */
+  --bg-tint:        #FFF6F2;
+  --dark-section:   #121212;
+  --dark-section-2: #1A1A1A;
+  --accent:         #E8420A;
+  --accent-soft:    rgba(232,66,10,0.10);
+  --accent-glow:    rgba(232,66,10,0.25);
 }
 
 .font-bebas {

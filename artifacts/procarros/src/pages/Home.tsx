@@ -274,10 +274,10 @@ export default function Home() {
         </div>
       </div>
       {/* CLIENT MARQUEE */}
-      <div style={{ backgroundColor: "#ffffff", borderBottom: "1px solid #e5e5e5", overflow: "hidden", position: "relative", padding: "20px 0" }}>
+      <div style={{ backgroundColor: "var(--bg-tint)", borderBottom: "1px solid #e5e5e5", overflow: "hidden", position: "relative", padding: "20px 0" }}>
         {/* Fade masks on edges */}
-        <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 80, background: "linear-gradient(to right, #ffffff, transparent)", zIndex: 1, pointerEvents: "none" }} />
-        <div style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: 80, background: "linear-gradient(to left, #ffffff, transparent)", zIndex: 1, pointerEvents: "none" }} />
+        <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 80, background: "linear-gradient(to right, var(--bg-tint), transparent)", zIndex: 1, pointerEvents: "none" }} />
+        <div style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: 80, background: "linear-gradient(to left, var(--bg-tint), transparent)", zIndex: 1, pointerEvents: "none" }} />
         <div className="marquee-track">
           {[...CLIENT_NAMES, ...CLIENT_NAMES].map((name, i) => (
             <div
@@ -299,7 +299,7 @@ export default function Home() {
         </div>
       </div>
       {/* CATEGORIES SECTION */}
-      <section className="py-20 px-4 sm:px-6" style={{ backgroundColor: "#ffffff" }}>
+      <section className="py-20 px-4 sm:px-6" style={{ backgroundColor: "var(--bg-tint)" }}>
         <div className="max-w-7xl mx-auto">
           <div className="flex items-end justify-between mb-10">
             <div>
@@ -353,7 +353,7 @@ export default function Home() {
         </div>
       </section>
       {/* FEATURED PRODUCTS */}
-      <section className="py-20 px-4 sm:px-6" style={{ backgroundColor: "#f7f7f7" }}>
+      <section className="py-20 px-4 sm:px-6" style={{ backgroundColor: "#ffffff" }}>
         <div className="max-w-7xl mx-auto">
           <div className="flex items-end justify-between mb-10">
             <div>
@@ -388,32 +388,36 @@ export default function Home() {
         </div>
       </section>
       {/* WHY PROCARROS */}
-      <section className="py-20 px-4 sm:px-6 bg-ring" style={{ backgroundColor: "#ffffff" }}>
+      <section className="py-20 px-4 sm:px-6" style={{ backgroundColor: "var(--dark-section)" }}>
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h2
-              className="mb-3 text-background"
+              className="mb-3"
               style={{
                 fontFamily: "'Bebas Neue', sans-serif",
                 fontSize: "clamp(2rem, 5vw, 3rem)",
                 letterSpacing: "0.05em",
-                color: "#111111",
+                color: "#ffffff",
               }}
             >PERO, ¿POR QUÉ PROCARROS?</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {PILLARS.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="flex flex-col gap-4 p-6 procarros-card">
+              <div
+                key={title}
+                className="flex flex-col gap-4 p-6 rounded-xl"
+                style={{ backgroundColor: "var(--dark-section-2)", border: "1px solid rgba(255,255,255,0.08)" }}
+              >
                 <div
                   className="flex items-center justify-center rounded-xl self-start"
-                  style={{ backgroundColor: "rgba(232,66,10,0.08)", width: 44, height: 44 }}
+                  style={{ backgroundColor: "var(--accent-soft)", width: 44, height: 44 }}
                 >
                   <Icon size={22} style={{ color: "#e8420a" }} />
                 </div>
-                <h3 className="font-bold text-lg uppercase" style={{ fontFamily: "'Inter', sans-serif", color: "#111111" }}>
+                <h3 className="font-bold text-lg uppercase" style={{ fontFamily: "'Inter', sans-serif", color: "#ffffff" }}>
                   {title}
                 </h3>
-                <p className="text-sm leading-relaxed" style={{ color: "#6b7280" }}>{text}</p>
+                <p className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.55)" }}>{text}</p>
               </div>
             ))}
           </div>
