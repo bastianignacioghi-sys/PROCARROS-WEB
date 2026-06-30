@@ -47,12 +47,6 @@ export const categories: Category[] = [
     ]
   },
   {
-    id: "maquinaria-carga", slug: "maquinaria-carga", name: "Maquinaria de Carga",
-    description: "Equipamiento industrial para manejo y transporte de carga pesada.",
-    icon: "Package",
-    subcategories: []
-  },
-  {
     id: "escaleras", slug: "escaleras", name: "Escaleras",
     description: "Escaleras industriales de aluminio y acero.",
     icon: "ArrowUp",
@@ -248,14 +242,6 @@ export const products: Product[] = [
     image: "https://procarros.cl/wp-content/uploads/2021/12/escalera-6-peldanos-300x300.jpg",
     specs: { "Modelo": "Titan", "Colores": "Rojo / Azul", "Uso": "Industrial / Doméstico" },
     description: "Escalera tipo Titan de alta resistencia, disponible en color rojo o azul.",
-  },
-  // MAQUINARIA DE CARGA
-  {
-    id: "carro-porta-placa-4-ruedas", name: "Carro Porta Placa 4 Ruedas",
-    categoryId: "maquinaria-carga", subcategoryId: null,
-    image: "https://procarros.cl/wp-content/uploads/2021/12/portaplaca4ruedas-300x300.jpg",
-    specs: { "Ruedas": "4", "Uso": "Transporte de placas / Vidrio / Materiales planos" },
-    description: "Carro especializado para transporte de placas, vidrios y materiales de gran formato.",
   },
 ];
 

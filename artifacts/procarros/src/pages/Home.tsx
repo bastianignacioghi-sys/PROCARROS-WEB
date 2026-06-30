@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { Award, DollarSign, Layers, Clock, MessageCircle, Truck, Circle, Package, ArrowUp, Droplets, Bike, Flame, ChevronRight } from "lucide-react";
+import { Award, DollarSign, Layers, Clock, MessageCircle, Truck, Circle, ArrowUp, ChevronRight } from "lucide-react";
 import { categories, products } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 import CategoryCard from "@/components/CategoryCard";
@@ -14,8 +14,6 @@ const FEATURED_IDS = [
   "rfn08-fija-nacional",
   "rgn08-giratoria-nacional",
   "piso-escala-titan",
-  "estufa-patio-baja",
-  "parrilla-fogon-zeus",
 ];
 
 const PILLARS = [
@@ -28,7 +26,7 @@ const PILLARS = [
 const CLIENT_NAMES = ["Sodimac", "Falabella", "SMU", "Cencosud", "Arauco", "CMPC", "Codelco", "BHP"];
 
 const ICON_MAP: Record<string, React.ElementType> = {
-  Truck, Circle, Package, ArrowUp, Droplets, Bike, Flame, Grill: Flame,
+  Truck, Circle, ArrowUp,
 };
 
 const HERO_IMAGES = [
@@ -40,7 +38,6 @@ const HERO_IMAGES = [
 const HERO_CATEGORIES = [
   { slug: "carros",          cta: "Conoce nuestros carros" },
   { slug: "ruedas",          cta: "Ver nuestras ruedas" },
-  { slug: "maquinaria-carga",cta: "Ver maquinaria" },
   { slug: "escaleras",       cta: "Ver escaleras" },
 ];
 
@@ -233,7 +230,7 @@ export default function Home() {
               {HERO_CATEGORIES.map(({ slug, cta }) => {
                 const cat = categories.find(c => c.slug === slug);
                 if (!cat) return null;
-                const Icon = ICON_MAP[cat.icon] ?? Package;
+                const Icon = ICON_MAP[cat.icon] ?? Truck;
                 return (
                   <Link key={slug} href={`/categoria/${slug}`} data-testid={`hero-card-${cat.id}`}>
                     <FlipCard cat={cat} Icon={Icon} cta={cta} />

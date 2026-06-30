@@ -1,20 +1,15 @@
 import { Link, useLocation } from "wouter";
-import { Truck, Circle, Package, ArrowUp, Droplets, Bike, Flame } from "lucide-react";
+import { Truck, Circle, ArrowUp } from "lucide-react";
 import { type Category } from "@/data/products";
 
 const ICON_MAP: Record<string, React.ElementType> = {
-  Truck, Circle, Package, ArrowUp, Droplets, Bike, Flame, Grill: Flame,
+  Truck, Circle, ArrowUp,
 };
 
 const COVER_IMAGE: Record<string, string> = {
-  carros:          "https://procarros.cl/wp-content/uploads/2021/12/5-6-300x300.jpg",
-  ruedas:          "https://procarros.cl/wp-content/uploads/2021/12/8giratoria-300x300.jpg",
-  "maquinaria-carga": "https://procarros.cl/wp-content/uploads/2021/12/portaplaca4ruedas-300x300.jpg",
-  escaleras:       "https://procarros.cl/wp-content/uploads/2021/12/escalera-6-peldanos-300x300.jpg",
-  portabidones:    "https://procarros.cl/wp-content/uploads/2021/12/1yeg-300x300.jpg",
-  bicicletero:     "https://procarros.cl/wp-content/uploads/2021/12/1-2-3-4-5-300x300.png",
-  estufas:         "https://procarros.cl/wp-content/uploads/2022/07/estufa-baja-300x300.jpg",
-  parrillas:       "https://procarros.cl/wp-content/uploads/2022/07/parrilla-300x300.jpg",
+  carros:    "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1782836927/ChatGPT_Image_30_jun_2026_12_27_34_rzcjbr.png",
+  ruedas:    "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1782836989/ChatGPT_Image_30_jun_2026_12_29_35_bnvj87.png",
+  escaleras: "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1782837345/ChatGPT_Image_30_jun_2026_12_35_34_wboqvj.png",
 };
 
 interface CategoryCardProps {
@@ -24,7 +19,7 @@ interface CategoryCardProps {
 }
 
 export default function CategoryCard({ category, productCount, showSubcategories }: CategoryCardProps) {
-  const Icon = ICON_MAP[category.icon] ?? Package;
+  const Icon = ICON_MAP[category.icon] ?? Truck;
   const coverImg = COVER_IMAGE[category.slug] ?? "";
   const [, navigate] = useLocation();
 
