@@ -38,7 +38,6 @@ export default function Footer() {
               { label: "Inicio", href: "/" },
               { label: "Productos", href: "/productos" },
               { label: "Quienes Somos", href: "/nosotros" },
-              { label: "Canal Mayorista", href: "/mayoristas" },
               { label: "Contacto", href: "/contacto" },
             ].map(link => (
               <Link key={link.href} href={link.href}>

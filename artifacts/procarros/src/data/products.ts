@@ -58,30 +58,6 @@ export const categories: Category[] = [
     icon: "ArrowUp",
     subcategories: []
   },
-  {
-    id: "portabidones", slug: "portabidones", name: "Porta Bidones de Agua",
-    description: "Soportes y carros para bidones de agua de 20 litros.",
-    icon: "Droplets",
-    subcategories: []
-  },
-  {
-    id: "bicicletero", slug: "bicicletero", name: "Bicicleteros",
-    description: "Soportes y estacionamientos para bicicletas.",
-    icon: "Bike",
-    subcategories: []
-  },
-  {
-    id: "estufas", slug: "estufas", name: "Estufas de Patio",
-    description: "Estufas y calefactores para exteriores e industria.",
-    icon: "Flame",
-    subcategories: []
-  },
-  {
-    id: "parrillas", slug: "parrillas", name: "Parrillas",
-    description: "Parrillas y fogones de alta calidad.",
-    icon: "Grill",
-    subcategories: []
-  },
 ];
 
 export const products: Product[] = [
@@ -280,22 +256,6 @@ export const products: Product[] = [
     image: "https://procarros.cl/wp-content/uploads/2021/12/portaplaca4ruedas-300x300.jpg",
     specs: { "Ruedas": "4", "Uso": "Transporte de placas / Vidrio / Materiales planos" },
     description: "Carro especializado para transporte de placas, vidrios y materiales de gran formato.",
-  },
-  // ESTUFAS
-  {
-    id: "estufa-patio-baja", name: "Estufa de Patio Baja",
-    categoryId: "estufas", subcategoryId: null,
-    image: "https://procarros.cl/wp-content/uploads/2022/07/estufa-baja-300x300.jpg",
-    specs: { "Tipo": "Estufa de patio", "Altura": "Baja", "Combustible": "Gas" },
-    description: "Estufa de patio de perfil bajo para espacios exteriores residenciales y gastronómicos.",
-  },
-  // PARRILLAS
-  {
-    id: "parrilla-fogon-zeus", name: "Parrilla Fogón Circular Zeus",
-    categoryId: "parrillas", subcategoryId: null,
-    image: "https://procarros.cl/wp-content/uploads/2022/07/parrilla-300x300.jpg",
-    specs: { "Modelo": "Zeus", "Forma": "Circular", "Tipo": "Fogón" },
-    description: "Parrilla fogón circular modelo Zeus, fabricada en acero resistente al calor.",
   },
 ];
 

@@ -1,17 +1,16 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, ChevronDown, Truck, Circle, Package, ArrowUp, Droplets, Bike, Flame } from "lucide-react";
+import { Menu, X, ChevronDown, Truck, Circle, Package, ArrowUp } from "lucide-react";
 import { categories } from "@/data/products";
 
 const ICON_MAP: Record<string, React.ElementType> = {
-  Truck, Circle, Package, ArrowUp, Droplets, Bike, Flame, Grill: Flame,
+  Truck, Circle, Package, ArrowUp,
 };
 
 const NAV_LINKS = [
   { label: "Inicio", href: "/" },
   { label: "Productos", href: "/productos", hasMega: true },
   { label: "Nosotros", href: "/nosotros" },
-  { label: "Mayoristas", href: "/mayoristas" },
   { label: "Contacto", href: "/contacto" },
 ];
 

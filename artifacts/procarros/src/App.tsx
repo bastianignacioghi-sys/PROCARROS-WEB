@@ -7,7 +7,6 @@ import Productos from "@/pages/Productos";
 import CategoryPage from "@/pages/CategoryPage";
 import ProductDetail from "@/pages/ProductDetail";
 import Nosotros from "@/pages/Nosotros";
-import Mayoristas from "@/pages/Mayoristas";
 import Contacto from "@/pages/Contacto";
 import NotFound from "@/pages/not-found";
 
@@ -22,7 +21,6 @@ function Router() {
         <Route path="/categoria/:slug" component={CategoryPage} />
         <Route path="/producto/:id" component={ProductDetail} />
         <Route path="/nosotros" component={Nosotros} />
-        <Route path="/mayoristas" component={Mayoristas} />
         <Route path="/contacto" component={Contacto} />
         <Route component={NotFound} />
       </Switch>
