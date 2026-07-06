@@ -11,39 +11,41 @@ export default function Nosotros() {
   return (
     <div style={{ backgroundColor: "#ffffff", minHeight: "100vh" }}>
       {/* Hero */}
-      <section className="py-20 px-4 sm:px-6" style={{ backgroundColor: "#f7f7f7", borderBottom: "1px solid #e5e5e5" }}>
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
-          <div className="order-2 lg:order-1">
-            <img
-              src="https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783367357/ChatGPT_Image_19_jun_2026_12_15_25_yru69d.png"
-              alt="Quienes Somos - Procarros"
-              className="w-full rounded-xl shadow-lg"
-              style={{ objectFit: "cover", maxHeight: 420 }}
-            />
-          </div>
-          <div className="order-1 lg:order-2 text-center lg:text-left">
-            <span
-              className="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded inline-block mb-6"
-              style={{ backgroundColor: "rgba(232,66,10,0.09)", color: "#e8420a" }}
-            >
-              La empresa
-            </span>
-            <h1
-              className="mb-6"
-              style={{
-                fontFamily: "'Bebas Neue', sans-serif",
-                fontSize: "clamp(2.5rem, 7vw, 4rem)",
-                letterSpacing: "0.05em",
-                color: "#111111",
-              }}
-            >
-              QUIENES SOMOS
-            </h1>
-            <p className="text-lg leading-relaxed" style={{ color: "#6b7280" }}>
-              Somos una empresa chilena con mas de dos decadas fabricando y comercializando
-              soluciones de carga y equipamiento industrial para el comercio y la industria nacional.
-            </p>
-          </div>
+      <section
+        className="relative py-24 px-4 sm:px-6"
+        style={{
+          backgroundImage: "url(https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783367357/ChatGPT_Image_19_jun_2026_12_15_25_yru69d.png)",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          borderBottom: "1px solid #e5e5e5",
+        }}
+      >
+        <div
+          className="absolute inset-0"
+          style={{ background: "rgba(0,0,0,0.55)" }}
+        />
+        <div className="relative max-w-4xl mx-auto text-center">
+          <span
+            className="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded inline-block mb-6"
+            style={{ backgroundColor: "rgba(232,66,10,0.25)", color: "#ffffff" }}
+          >
+            La empresa
+          </span>
+          <h1
+            className="mb-6"
+            style={{
+              fontFamily: "'Bebas Neue', sans-serif",
+              fontSize: "clamp(2.5rem, 7vw, 5rem)",
+              letterSpacing: "0.05em",
+              color: "#ffffff",
+            }}
+          >
+            QUIENES SOMOS
+          </h1>
+          <p className="text-lg leading-relaxed" style={{ color: "rgba(255,255,255,0.88)" }}>
+            Somos una empresa chilena con mas de dos decadas fabricando y comercializando
+            soluciones de carga y equipamiento industrial para el comercio y la industria nacional.
+          </p>
         </div>
       </section>
 
