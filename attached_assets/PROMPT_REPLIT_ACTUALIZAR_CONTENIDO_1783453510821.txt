@@ -1,0 +1,26 @@
+Necesito que actualices el contenido de texto e imágenes del sitio usando la información del archivo FICHA_PROCARROS_REPLIT_v2.md que te voy a adjuntar. NO quiero que modifiques la estructura, el diseño, los estilos, el layout, los componentes ni la navegación del sitio — solo reemplaza el CONTENIDO (textos y URLs de imágenes) donde corresponda.
+
+Reglas estrictas que debes seguir:
+
+1. Antes de tocar nada, léete completo el archivo FICHA_PROCARROS_REPLIT_v2.md para entender toda la información disponible.
+
+2. Trabaja categoría por categoría, en este orden: Carros Yeguas → Carros Planos → Carros Comunitarios → Carros para Gas → Carros de Oxígeno → Carros Construcción → Ruedas Nacionales → Ruedas Importadas → Trabajos Especiales.
+
+3. Para cada categoría y cada producto:
+   - Reemplaza el texto de descripción de categoría/subcategoría con el bloque "Descripción de categoría" o "Descripción de subcategoría" correspondiente.
+   - Para cada producto, actualiza: nombre, código (si existe), especificaciones técnicas y descripción, usando exactamente el texto del documento.
+   - Reemplaza la URL de la imagen del producto por la URL de Cloudinary indicada en "Imagen:" (o "Imagen 1 / Imagen 2" si hay más de una).
+   - Si un producto dice "(pendiente)" en la imagen o el código, NO inventes ni completes ese dato — déjalo tal como está en el sitio actualmente y avísame al final en un resumen.
+
+4. No borres ni reestructures secciones, componentes de React, rutas, ni el árbol de carpetas. Solo edita el contenido (texto e imágenes) dentro de los componentes/archivos donde ya vive esa información.
+
+5. Después de cada categoría, haz una verificación visual rápida (o revisa que el build no se rompa) antes de seguir con la siguiente. Si algo falla, detente y avísame en lugar de seguir adelante a ciegas.
+
+6. Al terminar, dame un resumen corto de:
+   - Qué categorías actualizaste con éxito.
+   - Qué productos quedaron con datos pendientes (imagen o código faltante) que no tocaste.
+   - Si encontraste algún componente o archivo donde el contenido no calzaba con la estructura esperada del documento.
+
+7. Importante: la sección "¿Por qué elegir Procarros?" en la home todavía no tiene los 4 textos desarrollados — no la toques todavía, la voy a actualizar en un paso aparte.
+
+Empieza por confirmarme que ubicaste el/los archivo(s) donde vive el contenido de cada categoría de productos antes de empezar a editar.
