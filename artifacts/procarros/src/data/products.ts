@@ -47,12 +47,6 @@ export const categories: Category[] = [
       { id: "ruedas-importadas", slug: "ruedas-importadas", name: "Ruedas Importadas" },
     ]
   },
-  {
-    id: "escaleras", slug: "escaleras", name: "Escaleras",
-    description: "Escaleras industriales de aluminio y acero.",
-    icon: "ArrowUp",
-    subcategories: []
-  },
 ];
 
 export const products: Product[] = [
@@ -80,13 +74,6 @@ export const products: Product[] = [
     description: "Carro yegua abatible de 150 kilos con plataforma plegable, ideal para optimizar espacio de almacenamiento y facilitar el transporte de productos en bodegas, tiendas, reparto y mantención. Su fabricación nacional, medidas 125x40x36 y rueda importada de 8 pulgadas aseguran resistencia y movilidad confiable.",
   },
   {
-    id: "cy-150kn-neumatico", name: "CY 150 K-N (R. Neumático)",
-    categoryId: "carros", subcategoryId: "carros-yeguas",
-    image: "https://procarros.cl/wp-content/uploads/2021/12/3-4yeg-300x300.jpg",
-    specs: { "Modelo": "CY150K-N", "Capacidad de Carga": "150 Kg", "Uso": "Terrenos irregulares / exterior", "Rueda (diámetro)": '7" Neumática' },
-    description: "Carro yegua con rueda neumática para superficies irregulares y trabajo en exterior.",
-  },
-  {
     id: "cy-250k-normal", name: "Carro Yegua 250 Kilos",
     categoryId: "carros", subcategoryId: "carros-yeguas",
     image: "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783450107/Gemini_Generated_Image_9bc69j9bc69j9bc6_c7marl.png",
@@ -106,13 +93,6 @@ export const products: Product[] = [
     image: "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783450228/Gemini_Generated_Image_1sycte1sycte1syc_wl539c.png",
     specs: { "Código": "CY 300 KR Con Rodillo", "Capacidad de Carga": "300 Kg", "Dimensiones (cm)": "140 × 40 × 50", "Rueda": '8" Nacional (caucho macizo, flanche aluminio)', "Fabricación": "Nacional" },
     description: "Carro yegua con rodillo de 300 kilos, diseñado para mover cargas pesadas con mejor apoyo y deslizamiento durante la operación. Fabricado en Chile, incorpora rueda nacional de 8 pulgadas de caucho macizo con flanche de aluminio, ideal para talleres, bodegas, industria y logística interna.",
-  },
-  {
-    id: "cy-400kn-carretilla", name: "CY 400 K – N (R. Carretilla)",
-    categoryId: "carros", subcategoryId: "carros-yeguas",
-    image: "https://procarros.cl/wp-content/uploads/2021/12/9-10aa-300x300.webp",
-    specs: { "Modelo": "CY400K-N", "Capacidad de Carga": "400 Kg", "Uso": "Carga pesada industrial", "Rueda": "Neumática tipo carretilla" },
-    description: "Carro yegua de alta capacidad con ruedas neumáticas tipo carretilla para terrenos exigentes.",
   },
   {
     id: "cy-400k-normal", name: "Carro Yegua 400 Kilos",
@@ -383,14 +363,6 @@ export const products: Product[] = [
     description: "Rueda goma elástica de alta resistencia con núcleo de aluminio. Diseñada para entornos industriales exigentes, combina la resistencia estructural del aluminio con la versatilidad y suavidad de la goma elástica de alta calidad, garantizando un rendimiento superior en diversas aplicaciones logísticas y de transporte de carga pesada.",
   },
 
-  // ─── ESCALERAS ───────────────────────────────────────────────────────────────
-  {
-    id: "piso-escala-titan", name: "Piso Escala Titan (Rojo o Azul)",
-    categoryId: "escaleras", subcategoryId: null,
-    image: "https://procarros.cl/wp-content/uploads/2021/12/escalera-6-peldanos-300x300.jpg",
-    specs: { "Modelo": "Titan", "Colores": "Rojo / Azul", "Uso": "Industrial / Doméstico" },
-    description: "Escalera tipo Titan de alta resistencia, disponible en color rojo o azul.",
-  },
 ];
 
 // Helpers

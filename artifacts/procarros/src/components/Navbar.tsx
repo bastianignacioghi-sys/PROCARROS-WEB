@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, ChevronDown, Truck, Circle, Package, ArrowUp } from "lucide-react";
+import { Menu, X, ChevronDown, Truck, Circle } from "lucide-react";
 import { categories } from "@/data/products";
 
 const ICON_MAP: Record<string, React.ElementType> = {
-  Truck, Circle, Package, ArrowUp,
+  Truck, Circle,
 };
 
 const NAV_LINKS = [
@@ -78,7 +78,7 @@ export default function Navbar() {
                     onMouseLeave={() => setMegaOpen(false)}
                   >
                     {categories.map(cat => {
-                      const Icon = ICON_MAP[cat.icon] ?? Package;
+                      const Icon = ICON_MAP[cat.icon] ?? Truck;
                       return (
                         <Link key={cat.id} href={`/categoria/${cat.slug}`} onClick={() => setMegaOpen(false)}>
                           <div className="flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-colors hover:bg-gray-50">
