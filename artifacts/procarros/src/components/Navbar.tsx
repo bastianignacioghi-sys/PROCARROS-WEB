@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, ChevronDown, Truck, Circle } from "lucide-react";
+import { Menu, X, ChevronDown, Truck, Circle, ArrowUp } from "lucide-react";
 import { categories } from "@/data/products";
 
 const ICON_MAP: Record<string, React.ElementType> = {
-  Truck, Circle,
+  Truck, Circle, ArrowUp,
 };
 
 const NAV_LINKS = [

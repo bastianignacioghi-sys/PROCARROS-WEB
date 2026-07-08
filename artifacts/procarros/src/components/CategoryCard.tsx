@@ -1,14 +1,15 @@
 import { Link, useLocation } from "wouter";
-import { Truck, Circle } from "lucide-react";
+import { Truck, Circle, ArrowUp } from "lucide-react";
 import { type Category } from "@/data/products";
 
 const ICON_MAP: Record<string, React.ElementType> = {
-  Truck, Circle,
+  Truck, Circle, ArrowUp,
 };
 
 const COVER_IMAGE: Record<string, string> = {
   carros:    "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1782836927/ChatGPT_Image_30_jun_2026_12_27_34_rzcjbr.png",
   ruedas:    "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1782836989/ChatGPT_Image_30_jun_2026_12_29_35_bnvj87.png",
+  escaleras: "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1782837345/ChatGPT_Image_30_jun_2026_12_35_34_wboqvj.png",
 };
 
 interface CategoryCardProps {

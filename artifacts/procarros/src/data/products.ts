@@ -47,6 +47,12 @@ export const categories: Category[] = [
       { id: "ruedas-importadas", slug: "ruedas-importadas", name: "Ruedas Importadas" },
     ]
   },
+  {
+    id: "escaleras", slug: "escaleras", name: "Escaleras",
+    description: "Escaleras industriales de aluminio y acero.",
+    icon: "ArrowUp",
+    subcategories: []
+  },
 ];
 
 export const products: Product[] = [
