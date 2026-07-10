@@ -10,16 +10,19 @@ export default function CategoryPage() {
   const { slug, sub } = params;
 
   const category = categories.find(c => c.slug === slug);
+  const firstSub = category?.subcategories[0]?.id ?? null;
   const [activeSubId, setActiveSubId] = useState<string | null>(null);
 
   useEffect(() => {
     if (sub && category) {
       const found = category.subcategories.find(s => s.slug === sub);
       setActiveSubId(found ? found.id : null);
+    } else if (category) {
+      setActiveSubId(firstSub);
     } else {
       setActiveSubId(null);
     }
-  }, [sub, category]);
+  }, [sub, category, firstSub]);
 
   if (!category) {
     return (

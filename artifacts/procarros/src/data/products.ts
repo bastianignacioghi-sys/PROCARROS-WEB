@@ -44,8 +44,8 @@ export const categories: Category[] = [
     description: "Venta de ruedas industriales nacionales e importadas para carros de carga, equipos logísticos, maquinaria liviana y soluciones de transporte interno.",
     icon: "Circle",
     subcategories: [
-      { id: "ruedas-nacionales", slug: "ruedas-nacionales", name: "Ruedas Nacionales" },
       { id: "ruedas-importadas", slug: "ruedas-importadas", name: "Ruedas Importadas" },
+      { id: "ruedas-nacionales", slug: "ruedas-nacionales", name: "Ruedas Nacionales" },
     ]
   },
   {
