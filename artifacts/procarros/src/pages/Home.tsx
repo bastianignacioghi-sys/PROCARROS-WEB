@@ -22,7 +22,6 @@ const PILLARS = [
   { icon: Clock, title: "Compromiso", text: "Cumplimos con los plazos de fabricacion y ofrecemos soporte de primer nivel." },
 ];
 
-const CLIENT_NAMES = ["Sodimac", "Falabella", "SMU", "Cencosud", "Arauco", "CMPC", "Codelco", "BHP"];
 
 const ICON_MAP: Record<string, React.ElementType> = {
   Truck, Circle, ArrowUp,
@@ -268,31 +267,6 @@ export default function Home() {
               </div>
             ))}
           </div>
-        </div>
-      </div>
-      {/* CLIENT MARQUEE */}
-      <div style={{ backgroundColor: "var(--bg-tint)", borderBottom: "1px solid #e5e5e5", overflow: "hidden", position: "relative", padding: "20px 0" }}>
-        {/* Fade masks on edges */}
-        <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 80, background: "linear-gradient(to right, var(--bg-tint), transparent)", zIndex: 1, pointerEvents: "none" }} />
-        <div style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: 80, background: "linear-gradient(to left, var(--bg-tint), transparent)", zIndex: 1, pointerEvents: "none" }} />
-        <div className="marquee-track">
-          {[...CLIENT_NAMES, ...CLIENT_NAMES].map((name, i) => (
-            <div
-              key={i}
-              className="flex items-center justify-center font-bold text-sm rounded-xl flex-shrink-0"
-              style={{
-                backgroundColor: "#f7f7f7",
-                border: "1px solid #e5e5e5",
-                width: 140,
-                height: 52,
-                marginRight: 16,
-                color: "#6b7280",
-                letterSpacing: "0.04em",
-              }}
-            >
-              {name}
-            </div>
-          ))}
         </div>
       </div>
       {/* CATEGORIES SECTION */}
