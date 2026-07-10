@@ -23,19 +23,19 @@ export default function ProductCard({ product }: ProductCardProps) {
       data-testid={`card-product-${product.id}`}
     >
       <div
-        className="relative flex items-center justify-center p-4"
+        className="relative overflow-hidden"
         style={{ backgroundColor: "#f7f7f7", height: "180px" }}
       >
         {subcategory && (
           <span
-            className="absolute top-2 left-2 text-xs font-semibold uppercase px-2 py-1 rounded"
+            className="absolute top-2 left-2 text-xs font-semibold uppercase px-2 py-1 rounded z-10"
             style={{ backgroundColor: "rgba(232,66,10,0.10)", color: "#e8420a" }}
           >
             {subcategory.name}
           </span>
         )}
         {imgError ? (
-          <div className="flex flex-col items-center justify-center gap-2" style={{ color: "#9ca3af" }}>
+          <div className="flex flex-col items-center justify-center gap-2 w-full h-full" style={{ color: "#9ca3af" }}>
             <Package size={40} />
             <span className="text-xs">Sin imagen</span>
           </div>
@@ -43,7 +43,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           <img
             src={product.image}
             alt={product.name}
-            className="max-h-full max-w-full object-contain"
+            className="w-full h-full object-cover"
             onError={() => setImgError(true)}
           />
         )}
