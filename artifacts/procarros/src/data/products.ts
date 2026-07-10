@@ -400,6 +400,7 @@ export const products: Product[] = [
     image: "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783450498/goma_elastica_8_10_l4qyin.png",
     specs: { "Código": "RSGE", "Núcleo": "Aluminio", "Eje": "20mm", "Banda": "Goma elástica", "Origen": "Importada" },
     description: "Rueda goma elástica de alta resistencia con núcleo de aluminio. Diseñada para entornos industriales exigentes, combina la resistencia estructural del aluminio con la versatilidad y suavidad de la goma elástica de alta calidad, garantizando un rendimiento superior en diversas aplicaciones logísticas y de transporte de carga pesada.",
+    fichaTecnica: "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783700879/25987f74-878b-48d8-a4e7-0a74e5bbe37a.png",
   },
 
 
