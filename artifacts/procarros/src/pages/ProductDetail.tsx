@@ -52,11 +52,11 @@ export default function ProductDetail() {
         <div className="grid lg:grid-cols-2 gap-10 mt-4">
           {/* Image */}
           <div
-            className="flex items-center justify-center rounded-xl p-8"
-            style={{ backgroundColor: "#f7f7f7", border: "1px solid #e5e5e5", minHeight: 320 }}
+            className="rounded-xl overflow-hidden"
+            style={{ backgroundColor: "#f7f7f7", border: "1px solid #e5e5e5", minHeight: 400 }}
           >
             {imgError ? (
-              <div className="flex flex-col items-center gap-3" style={{ color: "#9ca3af" }}>
+              <div className="flex flex-col items-center justify-center gap-3 w-full h-full min-h-96" style={{ color: "#9ca3af" }}>
                 <Package size={64} />
                 <span>Sin imagen disponible</span>
               </div>
@@ -64,7 +64,8 @@ export default function ProductDetail() {
               <img
                 src={product.image}
                 alt={product.name}
-                className="max-h-80 max-w-full object-contain"
+                className="w-full h-full object-cover"
+                style={{ minHeight: 400 }}
                 onError={() => setImgError(true)}
                 data-testid="img-product-detail"
               />
