@@ -21,6 +21,7 @@ export interface Product {
   image: string;
   specs: Record<string, string>;
   description: string;
+  fichaTecnica?: string;
 }
 
 export const categories: Category[] = [
@@ -348,6 +349,38 @@ export const products: Product[] = [
 
   // ─── RUEDAS IMPORTADAS ───────────────────────────────────────────────────────
   {
+    id: "ri-goma-pp-freno", name: "Rueda Giratoria con Freno Goma Núcleo PP",
+    categoryId: "ruedas", subcategoryId: "ruedas-importadas",
+    image: "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783697793/Gemini_Generated_Image_6e2scw6e2scw6e2s_drvdgg.png",
+    specs: {},
+    description: "Maximiza la maniobrabilidad y seguridad de tus equipos de carga con la Rueda Industrial Giratoria con Freno. Este modelo integra una rueda de goma con núcleo de polipropileno (PP) montada sobre un soporte de acero galvanizado giratorio, equipado con un sistema de freno total que bloquea tanto el giro como el avance de la rueda para garantizar un posicionamiento firme y seguro.",
+    fichaTecnica: "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783699594/69720dee-a345-4df3-97f8-2832425ba2cf.png",
+  },
+  {
+    id: "ri-goma-pp-giratoria", name: "Rueda Giratoria Goma Núcleo PP",
+    categoryId: "ruedas", subcategoryId: "ruedas-importadas",
+    image: "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783697437/Gemini_Generated_Image_grrlabgrrlabgrrl_jorano.png",
+    specs: {},
+    description: "Optimiza la agilidad de tus equipos de transporte con la Rueda Industrial Giratoria. Diseñada para ofrecer un giro fluido de 360°, esta horquilla giratoria facilita los cambios de dirección en espacios reducidos, convirtiéndola en la solución ideal para la logística interna de bodegas, fábricas y talleres. Combina una banda de rodadura de goma de alta calidad con un núcleo de polipropileno (PP), garantizando un desplazamiento silencioso, amortiguado y libre de vibraciones que protege tanto la carga como la superficie del suelo.",
+    fichaTecnica: "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783699548/6bf2f706-38f6-42c4-8237-1f65e649b7bd.png",
+  },
+  {
+    id: "ri-goma-pp-sola", name: "Rueda Goma Núcleo PP",
+    categoryId: "ruedas", subcategoryId: "ruedas-importadas",
+    image: "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783697968/Gemini_Generated_Image_5fo3ui5fo3ui5fo3_omclmy.png",
+    specs: {},
+    description: "Optimiza el movimiento y la logística de tus equipos con nuestra Rueda Industrial de Goma con Núcleo de Polipropileno (PP). Diseñada específicamente para el exigente trabajo en bodegas, maestranzas y transporte de carga, esta rueda combina la absorción de impactos de la goma con la resistencia y ligereza de un centro de polipropileno de alta densidad.",
+    fichaTecnica: "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783699511/e00adb38-b8e3-4c1d-84ac-f5142ce80941.png",
+  },
+  {
+    id: "ri-goma-pp-fija", name: "Rueda Fija Goma Núcleo PP",
+    categoryId: "ruedas", subcategoryId: "ruedas-importadas",
+    image: "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783697302/Gemini_Generated_Image_89ltys89ltys89lt_hw84nv.png",
+    specs: {},
+    description: "Garantiza la estabilidad direccional y el control en el transporte de tus cargas con la Rueda Industrial Fija. Este modelo de horquilla rígida está diseñado para mantener una guía precisa en línea recta, siendo el complemento indispensable para combinar con nuestras ruedas giratorias y armar configuraciones óptimas en todo tipo de carros industriales. Equipada con una banda de rodadura de goma y un centro de polipropileno (PP) de alta densidad, ofrece un desplazamiento suave que absorbe los impactos, protege el pavimento y reduce la fatiga del operario al mitigar las vibraciones.",
+    fichaTecnica: "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783699441/331b9502-b107-4815-b670-8a5d656b4d08.png",
+  },
+  {
     id: "ri-22013-fija-poliamida", name: "Rueda Fija Poliamida-Poliuretano",
     categoryId: "ruedas", subcategoryId: "ruedas-importadas",
     image: "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783450992/Gemini_Generated_Image_sfag3msfag3msfag_zcaser.png",
@@ -367,6 +400,52 @@ export const products: Product[] = [
     image: "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783450498/goma_elastica_8_10_l4qyin.png",
     specs: { "Código": "RSGE", "Núcleo": "Aluminio", "Eje": "20mm", "Banda": "Goma elástica", "Origen": "Importada" },
     description: "Rueda goma elástica de alta resistencia con núcleo de aluminio. Diseñada para entornos industriales exigentes, combina la resistencia estructural del aluminio con la versatilidad y suavidad de la goma elástica de alta calidad, garantizando un rendimiento superior en diversas aplicaciones logísticas y de transporte de carga pesada.",
+  },
+
+
+  // ─── ESCALERAS ───────────────────────────────────────────────────────────────
+  {
+    id: "escalera-avion-certificada", name: "Escalera Avión Certificada",
+    categoryId: "escaleras", subcategoryId: null,
+    image: "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783700372/Gemini_Generated_Image_h9o6kgh9o6kgh9o6_snnx6i.png",
+    specs: {
+      "Tipo de Producto": "Escalera de Plataforma Móvil (Tipo Avión)",
+      "Condición": "Certificada para uso industrial pesado",
+      "Material de la Estructura": "Acero estructural de alta resistencia",
+      "Acabado": "Pintura electroestática termo-convertible (Color Azul Industrial)",
+      "Altura a la Plataforma": "200 cm (2.0 metros)",
+      "Altura de la Baranda de Seguridad": "90 cm",
+      "Altura Total del Equipo": "290 cm (2.90 metros)",
+      "Largo de la Base (Profundidad)": "170 cm",
+      "Ancho de la Base": "70 cm",
+      "Cantidad de Niveles": "8 peldaños + 1 plataforma superior de trabajo",
+      "Tipo de Peldaño": "Acero con diseño diamantado antideslizante",
+      "Sistema de Movilidad": "4 ruedas industriales con freno integrado de seguridad",
+      "Capacidad de Carga Máxima": "150 kg – 200 kg",
+    },
+    description: "Optimiza las operaciones de almacenamiento y preparación de pedidos en altura con la Escalera Tipo Avión Certificada de 2.0 Metros. Diseñada especialmente para centros de distribución, bodegas logísticas y tareas de mantenimiento industrial, esta escalera combina una robusta estructura de acero con una movilidad excepcional, permitiendo un acceso rápido, seguro y eficiente a racks y estanterías elevadas. Fabricada bajo estrictos estándares de seguridad industrial, ofrece un entorno de trabajo ergonómico que disminuye el riesgo de accidentes laborales y mejora los tiempos de picking.",
+  },
+  {
+    id: "escalera-seguridad-magna-efp04", name: "Escalera de Seguridad Magna EFP-04",
+    categoryId: "escaleras", subcategoryId: null,
+    image: "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783699786/523_lm1pqd.png",
+    specs: {
+      "Marca": "Magna",
+      "Línea": "Industrial Heavy Duty",
+      "Modelo": "EFP-04",
+      "Material del Perfil": "Fibra de Vidrio (dieléctrico, no conductor de electricidad)",
+      "Cantidad de Peldaños": "4 peldaños (incluyendo la plataforma)",
+      "Capacidad de Carga Máxima": "150 kg",
+      "Alcance Máximo del Usuario": "3.11 metros",
+      "Altura a la Plataforma": "109 cm (1.09 m)",
+      "Altura Total (Hasta la baranda superior)": "207 cm (2.07 m)",
+      "Ancho de Base Abierta (Profundidad)": "71 cm",
+      "Dimensiones de la Plataforma": "40 x 40 cm",
+      "Peso Neto del Equipo": "13.7 kg",
+      "Certificaciones": "Testeada por CESMEC / Bureau Veritas",
+      "Garantía": "1 año de garantía de fábrica",
+    },
+    description: "Optimiza la seguridad y eficiencia en trabajos de altura con la Escalera de Plataforma en Fibra de Vidrio Magna EFP-04. Diseñada bajo estándares industriales exigentes, esta escalera tipo plataforma es la solución perfecta para tareas de mantenimiento, instalaciones eléctricas y operaciones en bodegas o talleres que demandan la máxima estabilidad y protección. Fabricada con perfiles de fibra de vidrio de alta resistencia, esta estructura es completamente no conductora de electricidad, proporcionando un entorno de trabajo dieléctrico totalmente seguro para electricistas y técnicos de mantenimiento industrial.",
   },
 
 ];

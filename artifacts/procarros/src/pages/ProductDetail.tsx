@@ -99,12 +99,21 @@ export default function ProductDetail() {
               {product.description}
             </p>
 
-            {Object.keys(product.specs).length > 0 && (
+            {(Object.keys(product.specs).length > 0 || product.fichaTecnica) && (
               <div>
                 <h3 className="font-semibold uppercase text-sm mb-3 tracking-wider" style={{ color: "#111111" }}>
                   Especificaciones Tecnicas
                 </h3>
-                <SpecTable specs={product.specs} />
+                {Object.keys(product.specs).length > 0 && <SpecTable specs={product.specs} />}
+                {product.fichaTecnica && (
+                  <div className="mt-4 rounded-xl overflow-hidden border" style={{ borderColor: "#e5e5e5" }}>
+                    <img
+                      src={product.fichaTecnica}
+                      alt={`Ficha técnica ${product.name}`}
+                      className="w-full object-contain"
+                    />
+                  </div>
+                )}
               </div>
             )}
 
