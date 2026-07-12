@@ -1,6 +1,6 @@
 import Breadcrumb from "@/components/Breadcrumb";
 
-const WA_LINK = "https://wa.me/56926388832?text=Hola%2C%20me%20interesa%20cotizar%20un%20trabajo%20especial";
+const WA_LINK = `https://wa.me/${import.meta.env.VITE_WA_NUMBER}?text=Hola%2C%20me%20interesa%20cotizar%20un%20trabajo%20especial`;
 
 export default function TrabajosEspeciales() {
   return (

@@ -1,4 +1,5 @@
-const WA_LINK = "https://wa.me/56926388832";
+const WA_NUMBER = import.meta.env.VITE_WA_NUMBER;
+const WA_LINK = `https://wa.me/${WA_NUMBER}`;
 
 export default function WhatsAppButton() {
   return (

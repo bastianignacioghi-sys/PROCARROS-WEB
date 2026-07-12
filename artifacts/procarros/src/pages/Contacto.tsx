@@ -11,7 +11,7 @@ export default function Contacto() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const text = `Hola%2C%20quiero%20contactarlos.%0ANombre%3A%20${encodeURIComponent(form.nombre)}%0ATel%C3%A9fono%3A%20${encodeURIComponent(form.telefono)}%0AMensaje%3A%20${encodeURIComponent(form.mensaje)}`;
-    window.open(`https://wa.me/56926388832?text=${text}`, "_blank");
+    window.open(`https://wa.me/${import.meta.env.VITE_WA_NUMBER}?text=${text}`, "_blank");
   };
 
   const inputStyle: React.CSSProperties = {
@@ -85,7 +85,7 @@ export default function Contacto() {
               ))}
 
               <a
-                href="https://wa.me/56926388832"
+                href={`https://wa.me/${import.meta.env.VITE_WA_NUMBER}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-accent py-3 px-6 font-bold text-base text-center mt-4 inline-flex items-center justify-center gap-3"

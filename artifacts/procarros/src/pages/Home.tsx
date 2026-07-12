@@ -5,7 +5,7 @@ import { categories, products } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 import CategoryCard from "@/components/CategoryCard";
 
-const WA_GENERIC = "https://wa.me/56926388832?text=Hola%2C%20me%20interesa%20cotizar%20un%20producto";
+const WA_GENERIC = `https://wa.me/${import.meta.env.VITE_WA_NUMBER}?text=Hola%2C%20me%20interesa%20cotizar%20un%20producto`;
 
 const FEATURED_IDS = [
   "cy-150k-liviano",

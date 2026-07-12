@@ -26,7 +26,7 @@ export default function ProductDetail() {
     );
   }
 
-  const waLink = `https://wa.me/56926388832?text=Hola%2C%20me%20interesa%20cotizar%20el%20siguiente%20producto%3A%20${encodeURIComponent(product.name)}`;
+  const waLink = `https://wa.me/${import.meta.env.VITE_WA_NUMBER}?text=Hola%2C%20me%20interesa%20cotizar%20el%20siguiente%20producto%3A%20${encodeURIComponent(product.name)}`;
 
   const related = products
     .filter(p =>

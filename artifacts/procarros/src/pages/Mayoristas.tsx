@@ -18,7 +18,7 @@ export default function Mayoristas() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const text = `Hola%2C%20soy%20mayorista.%0ANombre%3A%20${encodeURIComponent(form.nombre)}%0AEmpresa%3A%20${encodeURIComponent(form.empresa)}%0ATel%C3%A9fono%3A%20${encodeURIComponent(form.telefono)}%0AMensaje%3A%20${encodeURIComponent(form.mensaje)}`;
-    window.open(`https://wa.me/56926388832?text=${text}`, "_blank");
+    window.open(`https://wa.me/${import.meta.env.VITE_WA_NUMBER}?text=${text}`, "_blank");
   };
 
   const inputStyle: React.CSSProperties = {

@@ -75,7 +75,7 @@ export default function Footer() {
             © 2024 Procarros — Todos los derechos reservados
           </span>
           <a
-            href="https://wa.me/56926388832?text=Hola%2C%20me%20interesa%20cotizar%20un%20producto"
+            href={`https://wa.me/${import.meta.env.VITE_WA_NUMBER}?text=Hola%2C%20me%20interesa%20cotizar%20un%20producto`}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-accent text-sm px-4 py-2"

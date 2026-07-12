@@ -14,7 +14,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   const category = categories.find(c => c.id === product.categoryId);
   const subcategory = category?.subcategories.find(s => s.id === product.subcategoryId);
 
-  const waLink = `https://wa.me/56926388832?text=Hola%2C%20me%20interesa%20cotizar%20el%20siguiente%20producto%3A%20${encodeURIComponent(product.name)}`;
+  const waLink = `https://wa.me/${import.meta.env.VITE_WA_NUMBER}?text=Hola%2C%20me%20interesa%20cotizar%20el%20siguiente%20producto%3A%20${encodeURIComponent(product.name)}`;
 
   return (
     <div

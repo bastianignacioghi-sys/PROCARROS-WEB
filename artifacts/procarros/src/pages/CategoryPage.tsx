@@ -40,7 +40,7 @@ export default function CategoryPage() {
     ? products.filter(p => p.categoryId === category.id && p.subcategoryId === activeSubId)
     : products.filter(p => p.categoryId === category.id);
 
-  const WA_LINK = "https://wa.me/56926388832?text=Hola%2C%20me%20interesa%20cotizar%20un%20producto";
+  const WA_LINK = `https://wa.me/${import.meta.env.VITE_WA_NUMBER}?text=Hola%2C%20me%20interesa%20cotizar%20un%20producto`;
 
   return (
     <div style={{ backgroundColor: "#ffffff", minHeight: "100vh" }}>

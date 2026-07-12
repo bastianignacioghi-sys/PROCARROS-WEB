@@ -103,7 +103,7 @@ export default function Navbar() {
 
           <div className="hidden lg:block">
             <a
-              href="https://wa.me/56926388832?text=Hola%2C%20me%20interesa%20cotizar%20un%20producto"
+              href={`https://wa.me/${import.meta.env.VITE_WA_NUMBER}?text=Hola%2C%20me%20interesa%20cotizar%20un%20producto`}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-accent px-5 py-2 text-sm"
@@ -143,7 +143,7 @@ export default function Navbar() {
             </Link>
           ))}
           <a
-            href="https://wa.me/56926388832?text=Hola%2C%20me%20interesa%20cotizar%20un%20producto"
+            href={`https://wa.me/${import.meta.env.VITE_WA_NUMBER}?text=Hola%2C%20me%20interesa%20cotizar%20un%20producto`}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-accent px-6 py-3 text-center mt-4"
