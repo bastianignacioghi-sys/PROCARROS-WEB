@@ -27,7 +27,7 @@ export interface Product {
 export const categories: Category[] = [
   {
     id: "carros", slug: "carros", name: "Carros de Carga",
-    description: "Fabricación y venta de carros de carga de alta resistencia. Explora nuestro catálogo de carros yegua, para construcción, cilindros de gas y proyectos especiales.",
+    description: "Fabricación y venta de carros de carga industriales de alta resistencia para logística, minería, construcción y bodegas. Explora nuestro catálogo de carros yegua, carros planos, carros para cilindros de gas y soluciones especiales fabricadas en Chile para uso profesional.",
     icon: "Truck",
     subcategories: [
       { id: "carros-yeguas", slug: "carros-yeguas", name: "Carros Yegua" },
