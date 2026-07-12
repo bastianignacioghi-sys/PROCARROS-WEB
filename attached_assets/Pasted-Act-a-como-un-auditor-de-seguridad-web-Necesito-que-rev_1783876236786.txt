@@ -1,0 +1,30 @@
+Actúa como un auditor de seguridad web. Necesito que revises este proyecto (React + Vite + Tailwind) en busca de vulnerabilidades y malas prácticas de seguridad, SIN modificar ningún componente visual, estilo, layout o contenido existente.
+
+Haz una auditoría completa y repórtame en una lista clara lo que encuentres en cada una de estas categorías:
+
+1. SECRETOS Y VARIABLES DE ENTORNO
+- ¿Hay API keys, tokens, contraseñas o números de WhatsApp/endpoints sensibles hardcodeados directamente en el código fuente (archivos .js, .jsx, .tsx)?
+- ¿Existen archivos .env que se estén subiendo al repositorio en vez de estar en .gitignore?
+- ¿Hay algo que debería estar en variables de entorno y no lo está?
+
+2. DEPENDENCIAS
+- Corre un análisis de vulnerabilidades conocidas en las dependencias del proyecto (npm audit o equivalente).
+- Dime cuántas vulnerabilidades hay, de qué severidad (baja/media/alta/crítica), y cuáles se pueden arreglar de forma segura con una actualización menor sin romper el proyecto.
+
+3. FORMULARIOS Y ENVÍO DE DATOS
+- Revisa el formulario o botón de contacto/WhatsApp: ¿hay validación de los datos que ingresa el usuario antes de procesarlos o enviarlos?
+- ¿Existe algún riesgo de que alguien inyecte código o texto malicioso en los campos de contacto?
+- ¿Hay protección básica contra spam o envíos automatizados masivos (rate limiting, honeypot, captcha)?
+
+4. CONFIGURACIÓN DEL SITIO
+- ¿El sitio fuerza HTTPS?
+- ¿Hay archivos, rutas o carpetas del proyecto (como configuraciones internas, backups, o paneles de administración) que queden accesibles públicamente y no deberían estarlo?
+- Revisa si hay console.log() que estén exponiendo información sensible en producción.
+
+5. CABECERAS DE SEGURIDAD (SECURITY HEADERS)
+- Indica si el sitio tiene configuradas cabeceras básicas de seguridad (Content-Security-Policy, X-Frame-Options, X-Content-Type-Options). Si no las tiene, dime cuáles recomiendas agregar y por qué, sin implementarlas todavía.
+
+IMPORTANTE:
+- No toques ni modifiques ningún componente visual, clase de Tailwind, estructura de layout, textos o imágenes.
+- No implementes ningún cambio todavía. Primero entrégame el reporte completo, categoría por categoría, indicando nivel de riesgo (bajo/medio/alto/crítico) de cada hallazgo.
+- Al final del reporte, dame una lista priorizada de qué corregir primero.
