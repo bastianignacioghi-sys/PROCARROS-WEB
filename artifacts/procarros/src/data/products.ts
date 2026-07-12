@@ -49,15 +49,15 @@ export const categories: Category[] = [
     ]
   },
   {
-    id: "trabajos-especiales", slug: "trabajos-especiales", name: "Trabajos Especiales",
-    description: "Fabricación a medida de equipamiento industrial metalmecánico. Diseñamos y construimos soluciones especiales según tus necesidades, con más de 20 años de experiencia respaldando cada proyecto.",
-    icon: "Wrench",
-    subcategories: []
-  },
-  {
     id: "escaleras", slug: "escaleras", name: "Escaleras",
     description: "Escaleras industriales de aluminio y acero.",
     icon: "ArrowUp",
+    subcategories: []
+  },
+  {
+    id: "trabajos-especiales", slug: "trabajos-especiales", name: "Trabajos Especiales",
+    description: "Fabricación a medida de equipamiento industrial metalmecánico. Diseñamos y construimos soluciones especiales según tus necesidades, con más de 20 años de experiencia respaldando cada proyecto.",
+    icon: "Wrench",
     subcategories: []
   },
 ];
