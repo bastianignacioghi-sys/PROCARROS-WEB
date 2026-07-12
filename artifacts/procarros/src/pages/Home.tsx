@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { Award, DollarSign, Layers, Clock, MessageCircle, Truck, Circle, ArrowUp, ChevronRight } from "lucide-react";
+import { Award, DollarSign, Layers, Clock, MessageCircle, Truck, Circle, ArrowUp, Wrench, ChevronRight } from "lucide-react";
 import { categories, products } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 import CategoryCard from "@/components/CategoryCard";
@@ -24,7 +24,7 @@ const PILLARS = [
 
 
 const ICON_MAP: Record<string, React.ElementType> = {
-  Truck, Circle, ArrowUp,
+  Truck, Circle, ArrowUp, Wrench,
 };
 
 const HERO_IMAGES = [
