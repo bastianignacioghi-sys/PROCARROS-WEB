@@ -194,7 +194,7 @@ export default function Home() {
                 <br />
                 <span style={{ color: "#e8420a" }}>LA CARGA</span>
               </h1>
-              <p className="text-base leading-relaxed" style={{ color: "rgba(255,255,255,0.85)", maxWidth: 420 }}>Empresa dedicada a la comercialización de carros, ruedas y equipamiento industrial.</p>
+              <p className="text-base leading-relaxed" style={{ color: "rgba(255,255,255,0.85)", maxWidth: 420 }}>Fabricamos y vendemos carros de carga, ruedas y escaleras industriales de alta resistencia para minería, logística, bodegas y operaciones industriales en todo Chile.</p>
               <div className="flex flex-wrap gap-3">
                 <Link href="/productos">
                   <span
