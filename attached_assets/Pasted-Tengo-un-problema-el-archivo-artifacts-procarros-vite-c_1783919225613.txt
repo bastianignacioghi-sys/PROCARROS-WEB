@@ -1,0 +1,20 @@
+Tengo un problema: el archivo artifacts/procarros/vite.config.ts tiene validaciones que exigen que ciertas variables de entorno (como PORT, BASE_PATH, y posiblemente otras similares) estén definidas obligatoriamente, o el build falla con un error como "X environment variable is required but was not provided".
+
+Esto funciona bien en Replit porque Replit define esas variables automáticamente, pero rompe el build cuando intento desplegar el sitio en Vercel, porque ahí esas variables no existen y no deberían ser necesarias — este proyecto es un sitio estático (frontend) sin servidor propio.
+
+Necesito que hagas lo siguiente:
+
+1. Revisa completo el archivo artifacts/procarros/vite.config.ts y busca TODAS las variables de entorno que estén marcadas como obligatorias (cualquier código que lance un error si la variable no existe).
+
+2. Para cada una de esas variables, cámbiala para que tenga un valor por defecto razonable en caso de que no esté definida, en vez de detener el build con un error. Por ejemplo, si PORT no está definida, que use 3000 por defecto; si BASE_PATH no está definida, que use "/" por defecto. Usa tu criterio para elegir el valor por defecto correcto según lo que hace cada variable en el proyecto.
+
+3. Verifica que esto NO afecte cómo funciona el proyecto cuando corre normalmente en Replit — debe seguir funcionando exactamente igual que antes ahí, usando las variables reales de Replit cuando existen.
+
+4. Una vez hecho esto, corre el comando de build de producción (el mismo que usa Vercel: "vite build --config vite.config.ts" desde la carpeta artifacts/procarros) SIN definir manualmente ninguna variable de entorno, para simular exactamente lo que pasa en Vercel. Confírmame que el build termina sin errores en ese escenario.
+
+5. Si encuentras alguna otra variable de entorno obligatoria en cualquier otro archivo de configuración del proyecto (no solo vite.config.ts) que pueda causar el mismo problema al desplegar en Vercel, avísame cuáles son y arréglalas de la misma forma.
+
+IMPORTANTE:
+- No modifiques ningún componente visual, estilo, layout ni contenido del sitio.
+- No cambies la lógica del botón de WhatsApp ni de ningún otro componente funcional.
+- Al terminar, dame un resumen simple (sin tecnicismos) de qué variables encontraste y qué valor por defecto le pusiste a cada una.
