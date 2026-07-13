@@ -408,6 +408,34 @@ export const products: Product[] = [
     description: "Rueda goma elástica de alta resistencia con núcleo de aluminio. Diseñada para entornos industriales exigentes, combina la resistencia estructural del aluminio con la versatilidad y suavidad de la goma elástica de alta calidad, garantizando un rendimiento superior en diversas aplicaciones logísticas y de transporte de carga pesada.",
     fichaTecnica: "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783700879/25987f74-878b-48d8-a4e7-0a74e5bbe37a.png",
   },
+  {
+    id: "ri-goma-metal", name: "Rueda Goma Metal",
+    categoryId: "ruedas", subcategoryId: "ruedas-importadas",
+    image: "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783961736/ChatGPT_Image_13_jul_2026_12_55_29_q5pssi.png",
+    specs: { "Diámetro": '8" (200 mm) / 10" (250 mm)', "Capacidad de Carga": "120 Kg", "Banda": "Goma", "Soporte": "Metal", "Origen": "Importada" },
+    description: "La rueda industrial de 8 pulgadas (200 mm) y 10 pulgadas (250 mm) es una excelente opción para la fabricación, reparación o reemplazo de carros de carga y equipos de transporte. Fabricada con materiales de alta calidad, ofrece un desplazamiento suave, gran resistencia al desgaste y una capacidad de carga de hasta 120 kg. Ideal para aplicaciones industriales, comerciales, bodegas y talleres donde se requiere durabilidad y un rendimiento confiable.",
+  },
+  {
+    id: "ri-fija-goma-metal", name: "Rueda Fija Goma Metal",
+    categoryId: "ruedas", subcategoryId: "ruedas-importadas",
+    image: "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783961914/ChatGPT_Image_13_jul_2026_12_58_28_whbnst.png",
+    specs: { "Diámetro": '8" (200 mm) / 10" (250 mm)', "Capacidad de Carga": "120 Kg", "Banda": "Goma", "Soporte": "Acero galvanizado fijo", "Origen": "Importada" },
+    description: "La rueda industrial fija de 8 pulgadas (200 mm) y 10 pulgadas (250 mm) está diseñada para mantener un desplazamiento recto y estable en carros de carga, plataformas y equipos industriales. Su soporte de acero galvanizado proporciona una gran resistencia a la corrosión y al uso intensivo, soportando hasta 120 kg de carga. Es la solución ideal para aplicaciones donde se prioriza la estabilidad y la resistencia durante el transporte de materiales.",
+  },
+  {
+    id: "ri-giratoria-goma-metal", name: "Rueda Giratoria Goma Metal",
+    categoryId: "ruedas", subcategoryId: "ruedas-importadas",
+    image: "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783962338/ChatGPT_Image_13_jul_2026_13_05_34_eqcw3o.png",
+    specs: { "Diámetro": '8" (200 mm) / 10" (250 mm)', "Capacidad de Carga": "120 Kg", "Giro": "360°", "Soporte": "Acero galvanizado", "Origen": "Importada" },
+    description: "La rueda industrial giratoria de 8 pulgadas (200 mm) y 10 pulgadas (250 mm) ofrece un giro de 360°, facilitando el movimiento y la maniobrabilidad de carros de carga, equipos industriales y plataformas en espacios reducidos. Su estructura de acero galvanizado garantiza una larga vida útil, mientras que su capacidad de carga de 120 kg la convierte en una alternativa confiable para industrias, bodegas, centros logísticos y comercios.",
+  },
+  {
+    id: "ri-giratoria-freno-goma-metal", name: "Rueda Giratoria con Freno Goma Metal",
+    categoryId: "ruedas", subcategoryId: "ruedas-importadas",
+    image: "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783962210/ChatGPT_Image_13_jul_2026_13_03_24_vckrzh.png",
+    specs: { "Diámetro": '8" (200 mm) / 10" (250 mm)', "Capacidad de Carga": "120 Kg", "Giro": "360°", "Freno": "Integrado", "Soporte": "Acero galvanizado", "Origen": "Importada" },
+    description: "La rueda industrial giratoria con freno de 8 pulgadas (200 mm) y 10 pulgadas (250 mm) combina movilidad y seguridad para todo tipo de equipos de transporte. Su sistema de giro de 360° permite un desplazamiento preciso, mientras que el freno integrado bloquea la rueda para mantener el equipo inmovilizado cuando sea necesario. Con una capacidad de carga de hasta 120 kg y un soporte de acero galvanizado de alta resistencia, es ideal para carros de carga, mesas móviles, plataformas y equipos logísticos.",
+  },
 
 
   // ─── ESCALERAS ───────────────────────────────────────────────────────────────
