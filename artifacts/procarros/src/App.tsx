@@ -1,4 +1,5 @@
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
+import { useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -11,9 +12,18 @@ import Nosotros from "@/pages/Nosotros";
 import Contacto from "@/pages/Contacto";
 import NotFound from "@/pages/not-found";
 
+function ScrollToTop() {
+  const [location] = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location]);
+  return null;
+}
+
 function Router() {
   return (
     <div style={{ backgroundColor: "#0a0a0a", minHeight: "100vh" }}>
+      <ScrollToTop />
       <Navbar />
       <Switch>
         <Route path="/" component={Home} />
