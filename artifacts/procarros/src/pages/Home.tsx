@@ -28,8 +28,8 @@ const ICON_MAP: Record<string, React.ElementType> = {
 };
 
 const HERO_IMAGES = [
-  "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1781885789/ChatGPT_Image_19_jun_2026_12_15_25_mkmjud.png",
-  "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1781886682/Gemini_Generated_Image_kc92phkc92phkc92_jmej3m.png",
+  "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783920903/ChatGPT_Image_19_jun_2026_12_15_25_nzokhb.png",
+  "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1783920902/Gemini_Generated_Image_kc92phkc92phkc92_tbvvxs.png",
   "https://res.cloudinary.com/dnlpxcjpw/image/upload/v1782834946/ChatGPT_Image_30_jun_2026_11_55_27_pug2yr.png",
 ];
 
